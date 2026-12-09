@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20201d">
+<title>有点准 · 管理后台</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f1e8;color:#20201d;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:100%;max-width:400px;background:#fffefa;border:1px solid #e5dfd4;border-radius:24px;padding:30px;box-shadow:0 24px 60px -42px #20201d}.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px}.mark{width:36px;height:36px;border-radius:11px;background:#20201d;color:#fff;display:grid;place-items:center}.login h1{font-size:25px;margin:26px 0 6px}.muted{color:#777267;font-size:13px}.field{display:block;margin-top:17px;font-size:12px;color:#625f57}.field input,.field textarea,.field select{display:block;width:100%;margin-top:7px;border:1px solid #ddd5c8;border-radius:11px;background:#fff;padding:12px 13px;color:#20201d;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#e85d35;box-shadow:0 0 0 3px #e85d3518}.field textarea{min-height:90px;resize:vertical}.btn{border:1px solid #ded7cb;background:#fffefa;color:#20201d;border-radius:11px;padding:11px 16px;font-size:13px;font-weight:500;transition:.15s}.btn:hover{transform:translateY(-1px);border-color:#bbb2a4}.btn.primary{background:#20201d;color:#fff;border-color:#20201d}.btn.accent{background:#e85d35;color:#fff;border-color:#e85d35}.btn.danger{color:#b4452d}.btn.small{padding:7px 10px;font-size:12px}.full{width:100%;margin-top:20px}.error{min-height:22px;color:#b4452d;font-size:12px;margin-top:9px}.login-note{border-top:1px solid #eee8df;margin-top:16px;padding-top:15px;font-size:11px;color:#8d877c}
+.shell{max-width:1180px;margin:auto;padding:0 24px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}.top-actions{display:flex;align-items:center;gap:10px}.top a{color:#625f57;text-decoration:none;font-size:13px}.nav{display:flex;gap:8px;margin:10px 0 24px;overflow:auto}.nav button{white-space:nowrap;border:0;background:transparent;padding:10px 15px;border-radius:10px;color:#777267}.nav button.active{background:#20201d;color:#fff}.panel{background:#fffefa;border:1px solid #e5dfd4;border-radius:18px;padding:22px;margin-bottom:16px}.panel h2{font-family:"Noto Serif SC",serif;font-size:20px;margin-bottom:5px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.stat{background:#fffefa;border:1px solid #e5dfd4;border-radius:17px;padding:20px}.stat span{display:block;color:#777267;font-size:12px}.stat b{display:block;font-family:"Noto Serif SC",serif;font-size:32px;margin-top:5px}.quiz-stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.pill{background:#f5f1e8;border-radius:99px;padding:7px 12px;font-size:12px;color:#625f57}.toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.toolbar .field{margin:0;min-width:180px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#8d877c;font-weight:500;background:#f8f5ef}th,td{padding:12px 10px;border-bottom:1px solid #eee8df;vertical-align:top}td b{font-size:13px}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:50px 20px;color:#8d877c}.tag{display:inline-block;background:#fce9df;color:#c54e2c;border-radius:99px;padding:2px 8px;font-size:11px}.actions{display:flex;gap:6px;white-space:nowrap}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;align-items:center;gap:12px;margin-top:20px}.notice{font-size:12px;color:#397254;min-height:20px}.dialog-back{position:fixed;inset:0;background:#20201d66;display:grid;place-items:center;padding:20px;z-index:10}.dialog{width:min(620px,100%);max-height:88vh;overflow:auto;background:#fffefa;border-radius:18px;padding:22px}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}.dialog h3{font-family:"Noto Serif SC",serif}.close{border:0;background:#f5f1e8;border-radius:50%;width:34px;height:34px;font-size:20px}.detail{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:13px}.detail dt{color:#8d877c}.detail dd{word-break:break-word}.answers{margin-top:18px;background:#f8f5ef;border-radius:12px;padding:14px;font-size:12px;white-space:pre-wrap;word-break:break-word}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#20201d;color:#fff;padding:10px 18px;border-radius:99px;font-size:12px;z-index:20;box-shadow:0 8px 25px #0003}
+@media(max-width:760px){.shell{padding:0 14px 35px}.stats{grid-template-columns:1fr 1fr}.stat{padding:15px}.stat b{font-size:27px}.panel{padding:16px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.top .brandname{display:none}.panel-head{align-items:flex-start;flex-direction:column}.toolbar{width:100%}.toolbar .field{flex:1;min-width:140px}.login-card{padding:24px}}
+@media(max-width:380px){.stats{gap:9px}.stat b{font-size:24px}.top-actions .btn{padding:9px}.shell{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<main class="login" id="loginView">
+  <section class="login-card">
+    <div class="brand"><span class="mark">准</span><span>有点准 · 管理后台</span></div>
+    <h1>欢迎回来</h1><p class="muted">登录后查看测评结果与管理页面设置。</p>
+    <form id="loginForm">
+      <label class="field">管理账号<input id="username" autocomplete="username" value="admin" required></label>
+      <label class="field">管理密码<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary full" id="loginBtn" type="submit">登录后台</button>
+      <div class="error" id="loginError" role="alert"></div>
+    </form>
+    <p class="login-note">首次部署后请立即修改默认管理密码。管理会话有效期为 2 小时。</p>
+  </section>
+</main>
+<div class="shell hidden" id="adminView">
+  <header class="top">
+    <div class="brand"><span class="mark">准</span><span class="brandname">有点准 · 管理后台</span></div>
+    <div class="top-actions"><a href="./" target="_blank" rel="noopener">打开测评 ↗</a><button class="btn small" id="logoutBtn">退出</button></div>
+  </header>
+  <nav class="nav" aria-label="后台功能">
+    <button class="active" data-tab="overview">数据概览</button><button data-tab="results">结果与评价</button><button data-tab="settings">页面设置</button><button data-tab="account">账号安全</button>
+  </nav>
+  <section id="tab-overview">
+    <div class="stats">
+      <div class="stat"><span>累计结果</span><b id="statTotal">0</b></div><div class="stat"><span>今日新增</span><b id="statToday">0</b></div><div class="stat"><span>评价数量</span><b id="statRatings">0</b></div><div class="stat"><span>平均评分</span><b id="statAverage">—</b></div>
+    </div>
+    <div class="panel"><h2>各测评完成量</h2><p class="muted">结果在用户完成答题并生成结果链接后写入。</p><div class="quiz-stats" id="quizStats"></div></div>
+  </section>
+  <section class="panel hidden" id="tab-results">
+    <div class="panel-head"><div><h2>结果与评价</h2><p class="muted">最多显示最近 200 条，可导出完整 CSV。</p></div><button class="btn small" id="exportBtn">导出 CSV</button></div>
+    <div class="toolbar"><label class="field">按测评选筛选<select id="quizFilter"><option value="">全部测评</option><option value="animal">精神动物</option><option value="work">上班人格</option><option value="social">社交电量</option><option value="money">花钱人格</option><option value="history">历史人物</option><option value="market">恋爱市值</option></select></label><button class="btn" id="filterBtn">查询</button></div>
+    <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>提交时间</th><th>测评 / 结果</th><th>评价</th><th>操作</th></tr></thead><tbody id="resultRows"></tbody></table></div><div class="empty hidden" id="resultEmpty">暂时没有符合条件的结果。</div>
+  </section>
+  <section class="hidden" id="tab-settings">
+    <form class="panel" id="settingsForm"><h2>页面设置</h2><p class="muted">访问密码修改后，新进入页面的用户使用新密码；已验证的会话在过期前仍有效。</p>
+      <div class="form-grid"><label class="field wide">新访问密码（留空则不修改）<input id="accessPassword" type="text" minlength="4" maxlength="64" autocomplete="new-password" placeholder="4 至 64 位"></label>
+      <label class="field wide">好评礼标题<input id="rewardTitle" maxlength="80" required></label><label class="field wide">好评礼说明<textarea id="rewardText" maxlength="500" required></textarea></label></div>
+      <div class="form-actions"><button class="btn primary" type="submit">保存设置</button><span class="notice" id="settingsNotice"></span></div>
+    </form>
+  </section>
+  <section class="hidden" id="tab-account">
+    <form class="panel" id="accountForm"><h2>修改管理密码</h2><p class="muted">建议至少 12 位，混合大小写字母、数字和符号。</p>
+      <label class="field">当前管理密码<input id="currentPassword" type="password" autocomplete="current-password" required></label><label class="field">新管理密码<input id="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+      <div class="form-actions"><button class="btn primary" type="submit">更新密码</button><span class="notice" id="accountNotice"></span></div>
+    </form>
+  </section>
+</div>
+<div class="dialog-back hidden" id="detailBack"><section class="dialog" role="dialog" aria-modal="true" aria-label="结果详情"><div class="dialog-head"><h3>结果详情</h3><button class="close" id="detailClose" aria-label="关闭">×</button></div><div id="detailContent"></div></section></div>
+<div class="toast hidden" id="toast"></div>
+<script>
+const API_BASE='https://uukhkvbcfjpspatabsbx.functions.supabase.co';
+const $=id=>document.getElementById(id);let token=sessionStorage.getItem('YDZ_ADMIN_TOKEN')||'';let results=[];
+const quizNames={animal:'精神动物',work:'上班人格',social:'社交电量',money:'花钱人格',history:'历史人物',market:'恋爱市值'};
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
+async function api(url,options={}){const headers={...(options.headers||{}),Authorization:'Bearer '+token};if(options.body){headers['Content-Type']='application/json';options.body=JSON.stringify(options.body)}const response=await fetch(API_BASE+url,{...options,headers});const data=await response.json();if(!response.ok||data.ok===false){if(response.status===401&&url!=='/api/admin/login')logout();throw new Error(data.message||'请求失败')}return data}
+function logout(){token='';sessionStorage.removeItem('YDZ_ADMIN_TOKEN');$('adminView').classList.add('hidden');$('loginView').classList.remove('hidden')}
+function showAdmin(){$('loginView').classList.add('hidden');$('adminView').classList.remove('hidden');loadOverview();loadSettings();loadResults()}
+async function loadOverview(){try{const {overview}=await api('/api/admin/overview');$('statTotal').textContent=overview.total;$('statToday').textContent=overview.today;$('statRatings').textContent=overview.ratings;$('statAverage').textContent=overview.ratings?overview.averageRating+' 星':'—';const entries=Object.entries(overview.byQuiz);$('quizStats').innerHTML=entries.length?entries.map(([id,count])=>`<span class="pill">${escapeHtml(quizNames[id]||id)} · ${count}</span>`).join(''):'<span class="muted">还没有测评数据</span>'}catch(e){toast(e.message)}}
+async function loadResults(){try{const quizId=$('quizFilter').value;const data=await api('/api/admin/results?limit=200&quizId='+encodeURIComponent(quizId));results=data.results;$('resultRows').innerHTML=results.map(item=>`<tr><td>${escapeHtml(new Date(item.createdAt).toLocaleString('zh-CN',{hour12:false}))}</td><td><b>${escapeHtml(item.resultLabel)}</b><br><span class="muted">${escapeHtml(quizNames[item.quizId]||item.quizId)}</span>${item.feedback?`<br><span class="tag">有反馈</span>`:''}</td><td>${item.rating?escapeHtml(item.rating)+' 星':'未评价'}</td><td><div class="actions"><button class="btn small" data-detail="${item.id}">详情</button><button class="btn small danger" data-delete="${item.id}">删除</button></div></td></tr>`).join('');$('resultEmpty').classList.toggle('hidden',results.length>0)}catch(e){toast(e.message)}}
+async function loadSettings(){try{const {settings}=await api('/api/admin/settings');$('rewardTitle').value=settings.rewardTitle;$('rewardText').value=settings.rewardText}catch(e){toast(e.message)}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';$('loginBtn').disabled=true;try{const response=await fetch(API_BASE+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value,password:$('password').value})});const data=await response.json();if(!response.ok)throw new Error(data.message||'登录失败');token=data.token;sessionStorage.setItem('YDZ_ADMIN_TOKEN',token);$('password').value='';showAdmin()}catch(err){$('loginError').textContent=err.message}finally{$('loginBtn').disabled=false}});
+$('logoutBtn').addEventListener('click',logout);
+document.querySelector('.nav').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(!btn)return;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add('hidden'));$('tab-'+btn.dataset.tab).classList.remove('hidden');if(btn.dataset.tab==='overview')loadOverview();if(btn.dataset.tab==='results')loadResults()});
+$('filterBtn').addEventListener('click',loadResults);
+$('quizFilter').addEventListener('change',loadResults);
+$('settingsForm').addEventListener('submit',async e=>{e.preventDefault();$('settingsNotice').textContent='';try{const body={rewardTitle:$('rewardTitle').value,rewardText:$('rewardText').value};if($('accessPassword').value)body.accessPassword=$('accessPassword').value;const data=await api('/api/admin/settings',{method:'PUT',body});$('accessPassword').value='';$('settingsNotice').textContent=data.message;toast('设置已保存')}catch(err){$('settingsNotice').textContent=err.message}});
+$('accountForm').addEventListener('submit',async e=>{e.preventDefault();$('accountNotice').textContent='';try{const data=await api('/api/admin/account',{method:'PUT',body:{currentPassword:$('currentPassword').value,newPassword:$('newPassword').value}});toast(data.message);setTimeout(logout,800)}catch(err){$('accountNotice').textContent=err.message}});
+$('resultRows').addEventListener('click',async e=>{const detail=e.target.closest('[data-detail]');const del=e.target.closest('[data-delete]');if(detail){const item=results.find(x=>x.id===detail.dataset.detail);if(!item)return;$('detailContent').innerHTML=`<dl class="detail"><dt>结果</dt><dd>${escapeHtml(item.resultLabel)}</dd><dt>测评</dt><dd>${escapeHtml(quizNames[item.quizId]||item.quizId)}</dd><dt>提交时间</dt><dd>${escapeHtml(new Date(item.createdAt).toLocaleString('zh-CN',{hour12:false}))}</dd><dt>评分</dt><dd>${item.rating?escapeHtml(item.rating)+' 星':'未评价'}</dd><dt>反馈</dt><dd>${escapeHtml(item.feedback||'无')}</dd></dl><div class="answers">答案：${escapeHtml(JSON.stringify(item.answers))}\n选项序号：${escapeHtml(JSON.stringify(item.choices))}\n结果 ID：${escapeHtml(item.id)}</div>`;$('detailBack').classList.remove('hidden')}if(del){if(!confirm('确定删除这条结果及对应评价吗？此操作不可恢复。'))return;try{await api('/api/admin/results/'+del.dataset.delete,{method:'DELETE'});toast('已删除');loadResults();loadOverview()}catch(err){toast(err.message)}}});
+$('detailClose').addEventListener('click',()=>$('detailBack').classList.add('hidden'));$('detailBack').addEventListener('click',e=>{if(e.target===$('detailBack'))$('detailBack').classList.add('hidden')});
+$('exportBtn').addEventListener('click',async()=>{try{const response=await fetch(API_BASE+'/api/admin/export.csv',{headers:{Authorization:'Bearer '+token}});if(!response.ok)throw new Error('导出失败');const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='有点准-测评结果.csv';a.click();URL.revokeObjectURL(url)}catch(e){toast(e.message)}});
+if(token)showAdmin();
+</script>
+</body>
+</html>

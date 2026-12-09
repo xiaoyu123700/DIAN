@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>有点准｜六组生活趣味测评</title>
+<meta name="description" content="精神动物、上班人格、社交电量、花钱人格、历史人物和恋爱市值。六组小题，认真回答，随便相信。">
+<meta name="theme-color" content="#F5F1E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="有点准">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2320201D'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23FFFEFA'%3E%E5%87%86%3C/text%3E%3Ccircle cx='55' cy='9' r='7' fill='%23E85D35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#20201D;--ink2:#626159;--ink3:#979386;
+  --paper:#F5F1E8;--card:#FFFEFA;--line:rgba(32,32,29,.1);
+  --accent:#E85D35;--soft:#FCE9DF;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(700px 420px at 8% -8%,rgba(232,93,53,.11),transparent 68%),
+    radial-gradient(620px 520px at 108% 16%,rgba(62,111,92,.09),transparent 64%),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;min-height:100vh;
+}
+button{font-family:inherit}
+.app{max-width:600px;margin:0 auto;padding:0 22px 64px}
+
+/* 品牌与首页 */
+.sitehead{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brandmark{
+  position:relative;width:35px;height:35px;border-radius:11px;background:var(--ink);color:#FFFEFA;
+  display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;
+  box-shadow:0 5px 14px -8px rgba(32,32,29,.8);
+}
+.brandmark::after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.brandname{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:900;letter-spacing:.04em}
+.headacts{display:flex;align-items:center;gap:7px}
+.textbtn{
+  border:0;background:transparent;color:var(--ink2);font-size:12px;padding:8px 9px;cursor:pointer;border-radius:9px;
+}
+.textbtn:hover{background:rgba(32,32,29,.055);color:var(--ink)}
+.hero{padding:48px 1px 0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:500}
+.kicker::before{content:"";width:22px;height:1px;background:var(--accent)}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:42px;line-height:1.28;letter-spacing:-.035em;margin:15px 0 14px}
+h1 .mark{position:relative;display:inline-block;z-index:0}
+h1 .mark::after{content:"";position:absolute;left:-2px;right:-4px;bottom:3px;height:12px;background:rgba(232,93,53,.25);border-radius:2px;z-index:-1;transform:rotate(-1deg)}
+.hero p{color:var(--ink2);font-size:14px;max-width:31em;line-height:1.85}
+.hero-foot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--ink3);font-size:11px}
+.hero-foot span{display:inline-flex;align-items:center;gap:6px}
+.hero-foot span::before{content:"";width:4px;height:4px;border-radius:50%;background:#B4AEA0}
+.sectiontitle{display:flex;align-items:center;justify-content:space-between;margin:34px 1px 13px}
+.sectiontitle b{font-size:13px;font-weight:600}
+.sectiontitle span{font-size:10px;color:var(--ink3);letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qcard{
+  --card-accent:#E85D35;position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  min-height:194px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:18px;cursor:pointer;color:inherit;overflow:hidden;
+  box-shadow:0 1px 1px rgba(32,32,29,.02),0 16px 34px -28px rgba(32,32,29,.65);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.qcard::after{content:"";position:absolute;right:-24px;bottom:-32px;width:90px;height:90px;border-radius:50%;background:var(--card-soft);opacity:.55;pointer-events:none}
+.qcard:hover{transform:translateY(-3px);box-shadow:0 20px 36px -25px rgba(32,32,29,.5);border-color:rgba(32,32,29,.18)}
+.qcard:active{transform:scale(.98)}
+.qcard .num{position:absolute;right:15px;top:13px;font-family:"Noto Serif SC",serif;font-size:11px;color:#B4AEA0;font-style:italic}
+.qcard .emo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--card-accent);background:var(--card-soft);margin-bottom:15px}
+.qcard .emo svg{width:25px;height:25px}
+.qcard .txt{position:relative;z-index:1}
+.qcard .txt b{display:block;font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.qcard .txt small{display:block;font-size:11px;line-height:1.65;color:var(--ink3);margin-top:5px;min-height:36px}
+.qcard .go{position:relative;z-index:1;display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:12px;font-size:11px;font-weight:500;color:var(--card-accent)}
+.qcard .last{position:absolute;right:14px;bottom:16px;z-index:1;font-size:9px;color:var(--ink3)}
+.note{display:flex;justify-content:space-between;gap:20px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:10.5px;color:var(--ink3);line-height:1.8}
+.note .footbrand{font-family:"Noto Serif SC",serif;white-space:nowrap;color:#807C71}
+
+/* 答题 */
+.topbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;padding:17px 0 15px;background:rgba(245,241,232,.9);backdrop-filter:blur(14px)}
+.iconbtn{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,254,250,.85);display:grid;place-items:center;cursor:pointer;font-size:15px;color:var(--ink2);transition:.16s ease}
+.iconbtn:hover{background:#fff;color:var(--ink)}
+.track{flex:1;height:4px;border-radius:99px;background:rgba(32,32,29,.09);overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .38s cubic-bezier(.4,0,.2,1)}
+.count{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+.qwrap{padding:22px 1px 0}
+.qnum{font-size:10px;letter-spacing:.18em;color:var(--ink3);font-weight:600}
+.scene{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:8px;background:rgba(32,32,29,.04);font-size:10px;color:var(--ink2);letter-spacing:.04em}
+.qtext{font-family:"Noto Serif SC",serif;font-weight:700;font-size:24px;line-height:1.55;margin:13px 0 28px;letter-spacing:-.015em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 16px;color:var(--ink);cursor:pointer;transition:.16s ease}
+.opt:hover{border-color:rgba(32,32,29,.23);transform:translateX(2px)}
+.opt .k{width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:rgba(32,32,29,.045);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--ink3);transition:.16s ease}
+.opt span.t{font-size:14px;line-height:1.6}
+.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt.sel .k{background:var(--accent);color:#fff}
+
+/* 结果 */
+.result{padding:0 0 4px}
+.resulthead{display:flex;align-items:center;justify-content:space-between;padding:18px 0 16px}
+.resultbrand{font-family:"Noto Serif SC",serif;font-size:13px;font-weight:700;color:var(--ink2)}
+.rhero{position:relative;overflow:hidden;text-align:center;border-radius:25px;padding:34px 23px 29px;border:1px solid var(--line);box-shadow:0 18px 45px -38px rgba(32,32,29,.65)}
+.rhero .ring{position:absolute;border-radius:50%;border:1px dashed rgba(32,32,29,.1);width:240px;height:240px;left:50%;top:-80px;transform:translateX(-50%)}
+.remoji{font-size:55px;line-height:1;position:relative;filter:saturate(.85)}
+.rlabel{font-size:9px;letter-spacing:.3em;color:var(--ink3);margin-top:16px;font-weight:500}
+.rname{font-family:"Noto Serif SC",serif;font-weight:900;font-size:32px;letter-spacing:-.02em;margin:6px 0 8px}
+.money{font-family:"Noto Serif SC",serif;font-weight:900;font-size:45px;line-height:1.1;letter-spacing:-.025em;margin:3px 0 8px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rquote{font-size:14px;color:var(--ink2);padding:0 4px;line-height:1.85}
+.rquote.serif{font-family:"Noto Serif SC",serif;font-size:15px;line-height:1.9;color:var(--ink2);padding:0 5px}
+.motto{font-size:10px;letter-spacing:.18em;color:var(--ink3);margin:-2px 0 11px;font-weight:500}
+.purity{display:inline-flex;align-items:center;gap:7px;margin-top:17px;background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:11px;color:var(--ink2)}
+.purity b{font-weight:700;color:var(--accent)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;margin-top:12px;box-shadow:0 12px 28px -27px rgba(32,32,29,.6)}
+.block h3{font-size:10px;letter-spacing:.2em;color:var(--ink3);font-weight:600;margin-bottom:11px}
+.block p{font-size:13.5px;color:var(--ink2);line-height:1.9}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.tag{font-size:11px;padding:5px 11px;border-radius:99px;background:rgba(32,32,29,.045);color:var(--ink2)}
+.tip{display:flex;gap:10px;align-items:flex-start;margin-top:2px}
+.tip .ic{font-size:14px;line-height:1.8}
+.tip p{font-size:13.5px;color:var(--ink2);line-height:1.85}
+.grade{font-size:11.5px;color:var(--ink3);margin-top:15px;text-align:center}
+.acts{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;transition:.16s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{opacity:.9}
+
+/* 深度分析 */
+.mixbar{display:flex;height:8px;gap:3px;border-radius:99px;overflow:hidden;background:rgba(32,32,29,.04)}
+.mixbar span{display:block;height:100%;border-radius:99px}
+.mixlabels{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:12px}
+.mixlabels span{font-size:10.5px;color:var(--ink3)}
+.mixlabels b{font-weight:600;color:var(--ink2)}
+.method{margin-top:12px;font-size:10.5px;line-height:1.75;color:var(--ink3)}
+.logicgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.logicitem{display:flex;flex-direction:column;gap:6px;padding:13px;border-radius:13px;background:rgba(32,32,29,.035)}
+.logicitem span{font-size:9.5px;letter-spacing:.12em;color:var(--ink3)}
+.logicitem b{font-size:12px;font-weight:600;line-height:1.7;color:var(--ink)}
+.blend{margin-top:14px!important;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px!important}
+.evidence{padding:13px 0 13px 14px;border-left:2px solid var(--soft)}
+.evidence+.evidence{border-top:1px solid var(--line)}
+.evidence .etag{display:block;font-size:9.5px;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.evidence .echoice{display:block;font-family:"Noto Serif SC",serif;font-size:13px;font-weight:700;line-height:1.75;margin-top:5px;color:var(--ink)}
+.evidence .eread{display:block;font-size:12px;line-height:1.85;color:var(--ink2);margin-top:5px}
+.scorefacts{display:flex;gap:8px;margin-top:12px}
+.scorefacts span{flex:1;padding:10px 12px;border-radius:12px;background:rgba(32,32,29,.035);font-size:11px;color:var(--ink2)}
+.scorefacts b{font-weight:700;color:var(--ink)}
+
+/* 折线图 */
+.chart{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
+.chart .grid{stroke:rgba(32,32,29,.07);stroke-width:1}
+.chart .glabel,.chart .axis{font-size:8.5px;fill:#ADA595;font-family:inherit}
+.chart .xlabel{font-size:9.5px;fill:#8C8478;font-family:inherit}
+.chart .peak{font-size:9.5px;font-weight:700;font-family:inherit}
+.chart .trough{font-size:9px;fill:#B4AC9C;font-family:inherit}
+.chart .dot{opacity:0;animation:dotin .45s ease forwards}
+@keyframes dotin{to{opacity:1}}
+.chart .line{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.15s cubic-bezier(.35,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart .area{opacity:0;animation:areain .9s ease .45s forwards}
+@keyframes areain{to{opacity:1}}
+
+/* 弹层、记录与提示 */
+.sheetback{position:fixed;inset:0;z-index:40;background:rgba(25,25,22,.34);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;animation:veil .2s ease both}
+.sheet{width:100%;max-width:600px;max-height:82vh;overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:20px 22px calc(24px + env(safe-area-inset-bottom));animation:sheetup .28s cubic-bezier(.2,.7,.2,1) both}
+.sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sheethead b{font-family:"Noto Serif SC",serif;font-size:20px}
+.sheet p{font-size:13px;color:var(--ink2);line-height:1.9;margin:10px 0}
+.empty{text-align:center;padding:38px 12px;color:var(--ink3);font-size:13px}
+.hrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.hrow .hemoji{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#fff}
+.hrow .hinfo{flex:1;min-width:0}
+.hrow .hinfo b{display:block;font-size:14px}
+.hrow .hinfo small{display:block;font-size:10.5px;color:var(--ink3);margin-top:2px}
+.hrow .hdate{font-size:10px;color:var(--ink3);white-space:nowrap}
+.clearbtn{width:100%;border:0;background:transparent;color:var(--ink3);font-size:11px;padding:16px 0 2px;cursor:pointer}
+@keyframes veil{from{opacity:0}to{opacity:1}}
+@keyframes sheetup{from{transform:translateY(35px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.anim{animation:fadeUp .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);background:var(--ink);color:#fff;font-size:12px;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s ease;z-index:99;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* 访问口令 */
+[hidden]{display:none!important}
+.lock{min-height:100vh;display:grid;place-items:center;padding:28px 20px}
+.lockcard{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 28px 24px;box-shadow:0 28px 70px -42px rgba(32,32,29,.55)}
+.lockbrand{display:flex;align-items:center;gap:11px;margin-bottom:34px}
+.locktitle{font-family:"Noto Serif SC",serif;font-size:27px;font-weight:900;line-height:1.45;letter-spacing:-.025em}
+.locksub{font-size:12.5px;color:var(--ink2);line-height:1.85;margin:9px 0 24px}
+.passlabel{display:block;font-size:10px;letter-spacing:.15em;color:var(--ink3);margin-bottom:8px}
+.passrow{display:flex;align-items:center;border:1px solid rgba(32,32,29,.17);border-radius:13px;background:#fff;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease}
+.passrow:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,93,53,.1)}
+.passrow input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-family:inherit;font-size:16px;padding:13px 14px;letter-spacing:.02em}
+.passshow{border:0;background:transparent;color:var(--ink3);font-size:11px;padding:12px 14px;cursor:pointer;white-space:nowrap}
+.unlockbtn{width:100%;margin-top:13px}
+.passerror{min-height:20px;font-size:11px;color:#B84C32;margin-top:9px}
+.lockfoot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.8;color:var(--ink3)}
+.lockcard.shake{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+@media (max-width:390px){
+  .app{padding-left:17px;padding-right:17px}
+  h1{font-size:35px}
+  .hero{padding-top:40px}
+  .grid{gap:10px}
+  .qcard{min-height:188px;padding:16px}
+  .qcard .txt b{font-size:16px}
+  .qtext{font-size:22px}
+  .rname{font-size:29px}
+  .money{font-size:40px}
+  .qcard .last{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+/* 结果操作、长图预览与评价 */
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.result-actions .btn{margin:0;min-height:48px}
+.result-actions .wide{grid-column:1/-1}
+.result-actions .gift{background:var(--soft);border-color:transparent;color:var(--accent)}
+.linkstatus{grid-column:1/-1;text-align:center;font-size:10px;color:var(--ink3);min-height:16px}
+.posterback{align-items:center;padding:18px}
+.posterbox{width:100%;max-width:430px;max-height:94vh;overflow:auto;background:var(--paper);border-radius:22px;padding:16px;animation:fadeUp .25s ease both}
+.posterbox img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 35px -20px rgba(0,0,0,.45)}
+.posterbox .posterhelp{font-size:11px;line-height:1.8;color:var(--ink2);text-align:center;margin:12px 0}
+.posterbox .posterbuttons{display:flex;gap:9px}
+.posterbox .posterbuttons .btn{min-width:0}
+.stars{display:flex;justify-content:center;gap:10px;margin:20px 0}
+.star{border:0;background:transparent;font-size:32px;color:#CFC8B9;cursor:pointer;padding:3px;transition:transform .15s ease,color .15s ease}
+.star.on{color:#E3A72F;transform:scale(1.08)}
+.ratingtext{width:100%;min-height:90px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#fff;padding:12px;font:inherit;font-size:13px;color:var(--ink);outline:0}
+.ratingtext:focus{border-color:var(--accent)}
+.rewardcard{text-align:center;padding:22px 14px}
+.rewardcard .gifticon{font-size:42px}
+.rewardcard h4{font-family:"Noto Serif SC",serif;font-size:22px;margin:8px 0}
+.rewardcard p{font-size:13px;line-height:1.9;color:var(--ink2)}
+@media(max-width:390px){.result-actions{gap:8px}.result-actions .btn{padding:13px 10px;font-size:12px}.posterback{padding:10px}}
+/* 移动端与安全区适配 */
+html,body{max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.app{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.lock{min-height:100dvh;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+.sitehead{padding-top:calc(22px + env(safe-area-inset-top))}
+.btn{min-height:48px;touch-action:manipulation}
+.iconbtn{width:40px;height:40px;flex-basis:40px;touch-action:manipulation}
+.opt{min-height:58px;touch-action:manipulation}
+.rname,.rquote,.echoice,.eread{overflow-wrap:anywhere}
+.resultbrand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}
+.posterbox{max-height:calc(100dvh - 24px);padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.posterbuttons{position:sticky;bottom:0;background:var(--paper);padding-top:8px}
+button:disabled{cursor:wait;opacity:.65;transform:none!important}
+@media(max-width:340px){.grid{grid-template-columns:1fr}.qcard{min-height:158px}.result-actions{grid-template-columns:1fr}.result-actions .wide{grid-column:auto}.logicgrid{grid-template-columns:1fr}.lockcard{padding:25px 20px}}
+@media(hover:none){.btn:hover,.qcard:hover,.opt:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="lock" id="lock">
+  <main class="lockcard" id="lockcard">
+    <div class="lockbrand"><span class="brandmark">准</span><span class="brandname">有点准</span></div>
+    <div class="locktitle">内容上了锁，<br>对个口令再进来。</div>
+    <p class="locksub">输入分享者给你的访问密码。验证只在当前浏览器完成，不需要注册账号。</p>
+    <form id="unlockForm">
+      <label class="passlabel" for="passInput">访问密码</label>
+      <div class="passrow"><input id="passInput" type="password" autocomplete="current-password" placeholder="输入访问密码" required><button class="passshow" id="passToggle" type="button">显示</button></div>
+      <button class="btn primary unlockbtn" id="unlockBtn" type="submit">进入有点准 <span>→</span></button>
+      <div class="passerror" id="passError" role="alert"></div>
+    </form>
+    <div class="lockfoot">这是本页的访问口令，请不要复用其他账号密码。<br>验证通过后，本次浏览会话内无需重复输入。</div>
+  </main>
+</div>
+<div class="app" id="app" hidden><div id="view"></div></div>
+<div id="sheet"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 数据 ===== */
+const QUIZZES = [
+{
+  id:'animal', emoji:'🐾', title:'你的精神动物', sub:'安静下来的时候，你像哪种生物',
+  accent:'#E8663D', soft:'#FDEDE6',
+  types:{
+    capy:{name:'水豚',emoji:'🦫',quote:'世界再吵，也吵不到我这儿。',
+      desc:'你的内核是钝感力。别人在较劲的时候你在打哈欠，别人焦虑得睡不着的时候你在吃草。你不是没脾气，只是觉得不值得。跟你待在一起的人会自动降速，因为你身上有一种"急也没用"的气场。',
+      tags:['情绪稳定','随缘','好相处'],
+      tip:'钝感是天赋，但别把真正在意的事也一起钝掉了。'},
+    cat:{name:'猫',emoji:'🐈',quote:'亲近可以，别靠太近。',
+      desc:'你有一套自己的边界和审美，喜欢谁全凭心情，不喜欢的事绝不配合。你看起来冷淡，其实情绪浓度很高，只是不轻易展示。你在意的信号很细：一句话的语气、一次没被回复的消息，你都会记住。',
+      tags:['高冷','挑剔','心软'],
+      tip:'你不需要对所有人开门，但那扇门至少留一条缝。'},
+    dog:{name:'狗',emoji:'🐕',quote:'有人需要我，我就有电。',
+      desc:'你是那种会记得别人随口一句话的人。热心、直接、藏不住情绪，被辜负了会难过很久，但下一次还是会先伸手。你的快乐往往来自"被需要"，这也让你比谁都容易累。',
+      tags:['热心','忠诚','嘴硬心软'],
+      tip:'先照顾自己，不算自私。'},
+    fox:{name:'狐狸',emoji:'🦊',quote:'我不吵，我只是都算好了。',
+      desc:'你脑子转得快，喜欢把事情理顺，讨厌失控和混乱。别人觉得你精明，其实你只是提前想到了三步以后。你不太表露情绪，因为在你看来，表情也是一种信息，不能随便给。',
+      tags:['清醒','掌控','机灵'],
+      tip:'不是所有事都需要一个最优解。'},
+    wolf:{name:'孤狼',emoji:'🐺',quote:'一个人，也挺完整。',
+      desc:'你不需要热闹来确认自己存在。独处是你的充电方式，安静的时候你最像你自己。你话不多，但说出来的都有分量。别人以为你疏离，其实你只是把能量留给了少数人和少数事。',
+      tags:['独立','疏离','有主见'],
+      tip:'孤独和自由长得很像，偶尔分不清也没关系。'}
+  },
+  questions:[
+    {q:'周五 22:47，朋友在群里问「出来坐坐？」，你会——',opts:[
+      ['手机扣在桌上，今晚只想一个人待着','cat'],
+      ['马上问地址，顺便看看还有谁能来','dog'],
+      ['已经躺下了，就当没看见，明天再回','capy'],
+      ['先算末班车和明天安排，再决定去不去','fox'],
+      ['不进群聊，但可能单独约一个人走走','wolf']]},
+    {q:'六个人吃火锅，菜刚上齐，你最像哪个瞬间——',opts:[
+      ['主动问有没有人不吃辣，再确认锅底和蘸料','fox'],
+      ['大家点什么我吃什么，别让我决定就行','capy'],
+      ['谁的杯子空了、谁没夹到菜，我都会顺手照顾','dog'],
+      ['吃到一半，独自去店门口站十分钟透口气','wolf'],
+      ['来之前说只坐半小时，最后却一直坐着观察大家','cat']]},
+    {q:'微信里有人回你一句「你最近是不是胖了？」——',opts:[
+      ['直接回「你最近是不是很闲？」','fox'],
+      ['回个「哈哈」，之后却会反复点开这句话','cat'],
+      ['先反省自己，连晚饭都有点吃不踏实','dog'],
+      ['回个表情，继续吃手里的东西','capy'],
+      ['不吵也不回，之后少和这个人分享生活','wolf']]},
+    {q:'出门前剩十分钟，你房间最真实的状态是——',opts:[
+      ['钥匙、耳机都有固定位置，拿了就能走','fox'],
+      ['椅子上堆着衣服，但我能一下摸到手机','capy'],
+      ['垃圾不过夜，台面基本是空的','wolf'],
+      ['毯子、小灯、靠枕都在最舒服的位置','cat'],
+      ['柜里备着客用拖鞋，冰箱里有给朋友的饮料','dog']]},
+    {q:'晚上 23:18，对方问「你到底怎么想的？」你最在意——',opts:[
+      ['别替我安排，我需要保留自己的节奏','wolf'],
+      ['别突然冷下来，我会忍不住胡思乱想','dog'],
+      ['我想自己待一会儿，不代表我不在乎','cat'],
+      ['有问题直接说，别让我一句一句猜','fox'],
+      ['明天再聊行吗，我现在真的还没想清楚','capy']]},
+    {q:'周六醒来，发现今天没有任何安排——',opts:[
+      ['睡到中午，点份外卖，下午接着躺','capy'],
+      ['临时问朋友：附近是不是有个新展？','dog'],
+      ['洗衣、买菜、缴费，趁今天一次清完','fox'],
+      ['一个人逛书店或河边，天黑了再回家','wolf'],
+      ['身体没挪窝，脑子里已经演完一场戏','cat']]}
+  ]
+},
+{
+  id:'work', emoji:'💼', title:'你的上班人格', sub:'工位上的你，和下班后可能是两个人',
+  accent:'#2F6D6B', soft:'#E6F0EE',
+  types:{
+    juan:{name:'卷王',emoji:'🔥',quote:'不是我想卷，是这事不推进我心里不舒服。',
+      desc:'你对"事情没做完"有生理性的不适。执行力强、标准高，常常不知不觉成了团队的实际推动者。你很少抱怨，因为抱怨的时间够你干完一半了。代价是，你很难真正休息。',
+      tags:['强执行','高标准','责任心'],
+      tip:'地球少了你转得慢一点，但还在转。'},
+    fish:{name:'摸鱼哲学家',emoji:'🐟',quote:'工作是生活的一部分，不是全部。',
+      desc:'你把工作和生活分得很清，知道什么时候该装忙，什么时候该真干。你看着散漫，其实对性价比算得最准——投入多少，拿回多少，你心里有账。',
+      tags:['清醒','边界感','心态稳'],
+      tip:'摸鱼是策略，别让它变成你唯一擅长的事。'},
+    fire:{name:'人形灭火器',emoji:'🧯',quote:'别吵了，先把事办了。',
+      desc:'你是团队的情绪稳定器，谁有火气都先找你。你擅长把情绪翻译成需求，把冲突绕成流程。所有人都说你情商高，只有你自己知道，那些情绪最后都去哪儿了。',
+      tags:['高情商','协调力','能扛'],
+      tip:'灭火器也有用完的时候，记得给自己充装。'},
+    ghost:{name:'办公室隐形人',emoji:'👻',quote:'我只想安安静静把活干完。',
+      desc:'你不争不抢，不出风头也不出错。别人以为你没有存在感，其实你只是不想把精力花在表演上。你把份内的事做得干净利落，然后准时消失。',
+      tags:['低调','稳','不惹事'],
+      tip:'不发声的人，功劳最容易被别人顺手拿走。'},
+    patch:{name:'万能补位侠',emoji:'🧩',quote:'算了，我来吧。',
+      desc:'你是团队里那个"总有人兜底"的兜底。什么都能接，什么都能扛，谁请假谁掉链子你都能顶上去。也正因为你从不拒绝，很多本不该是你的活，慢慢就成了你的。',
+      tags:['靠谱','好说话','能接手'],
+      tip:'"我来吧"说多了，别人就真的不来了。'}
+  },
+  questions:[
+    {q:'早上 8:55，你刚把电脑包放到工位上——',opts:[
+      ['先列今天三件事，顺便看看昨晚有没有新需求','juan'],
+      ['去接杯咖啡，先打开昨天的文档进入状态','fish'],
+      ['注意到对面同事没说话，私聊问一句「没睡好？」','fire'],
+      ['戴上耳机，安静开机，尽量不参与晨间寒暄','ghost'],
+      ['还没坐稳，群里已经有人在问「这个今天谁跟？」','patch']]},
+    {q:'10:20，会开了四十分钟，大家还在讨论同一件事——',opts:[
+      ['把争议点记下来，直接问「所以今天要定哪一个？」','juan'],
+      ['在文档角落画小人，听到自己名字再抬头','fish'],
+      ['发现两个人语气变硬，赶紧把话题拉回事实','fire'],
+      ['全程没发言，散会后第一个离开会议室','ghost'],
+      ['最后听到「这块要不再加个人」，就知道是我','patch']]},
+    {q:'16:58，领导发来「简单改一下，今晚给我」——',opts:[
+      ['先问清交付标准，马上重排今晚的两小时','juan'],
+      ['回一句「明天上午给您一版更完整的，行吗？」','fish'],
+      ['先看看执行同事在不在，别让他一个人崩溃','fire'],
+      ['回「收到」，取消晚上的安排，不再多说','ghost'],
+      ['看一眼文件就知道，最后多半还是我收尾','patch']]},
+    {q:'下午两点，同事在部门群里被点名批评——',opts:[
+      ['我先翻流程记录，看问题究竟卡在哪一环','juan'],
+      ['心里替他捏把汗，但不公开卷进去','fish'],
+      ['私聊一句「先别急」，再帮他补一段情况说明','fire'],
+      ['看到了，但不点赞、不回复、不站队','ghost'],
+      ['补一句「这部分我也参与了，我一起看下」','patch']]},
+    {q:'休完一天年假，9:03 回到工位——',opts:[
+      ['三项只有我能拍板的事已经堵在门口','juan'],
+      ['除了系统里多几条待办，办公室没什么变化','ghost'],
+      ['未读 99+，其中一半是在等我判断怎么回','fire'],
+      ['桌面很干净，任务都安安静静躺在系统里','fish'],
+      ['第一个人拿着电脑过来：「你可算回来了」','patch']]},
+    {q:'23:40，年终总结还差最后一行「今年最大的成就」——',opts:[
+      ['把最难的项目写上去，数据我到现在还记得','juan'],
+      ['写下「业务高压期间，保持了稳定交付和良好心态」','fish'],
+      ['想起那次差点闹翻的合作，最后居然平稳落地了','fire'],
+      ['写「全年稳定输出，负责事项零重大差错」','ghost'],
+      ['翻看记录才发现，自己补了很多没写进职责的坑','patch']]}
+  ]
+},
+{
+  id:'social', emoji:'🔋', title:'你的社交电量', sub:'满电、节能，还是长期飞行模式',
+  accent:'#6C4BE8', soft:'#EEEAFC',
+  types:{
+    han:{name:'社交悍匪',emoji:'🎤',quote:'人多我才活过来。',
+      desc:'你在人群里会自动发光，开口就能接住场面。你不怕冷场，也不怕被拒绝，社交对你不是消耗而是补给。你能记住每个人的名字，也能在三十秒内让陌生人笑出来。',
+      tags:['外向','敢聊','气氛担当'],
+      tip:'热闹散场的时候，也有人在等你回家。'},
+    slow:{name:'慢热型',emoji:'🌱',quote:'别急，我熟了话很多的。',
+      desc:'你的社交是慢启动。前三次见面基本在观察，熟了之后完全是另一个人。你的朋友不多，但都很深；你不太会主动，但一旦认定，就很少走开。',
+      tags:['观察力','慢热','重感情'],
+      tip:'多给别人一点接近你的时间，也给自己一点。'},
+    save:{name:'节能模式',emoji:'🪫',quote:'不是讨厌人，是电量有限。',
+      desc:'你会精确分配社交支出，该出现的时候出现，该退场的时候退得干净。你的社交质量远高于数量。独处不是你的逃避，是你的充电器。',
+      tags:['有边界','理性','不勉强'],
+      tip:'节能是为了把电留给重要的人，别省过了头。'},
+    air:{name:'飞行模式',emoji:'✈️',quote:'请勿打扰，包括我自己。',
+      desc:'你能长时间不需要任何人，独处的时候情绪最稳。别人觉得你疏离，其实你只是把注意力收回到了自己身上。你的世界很完整，只是入口比较窄。',
+      tags:['独立','低耗','内敛'],
+      tip:'偶尔把模式切回来，世界还在。'},
+    power:{name:'充电宝型',emoji:'🔌',quote:'你别累着，我来。',
+      desc:'你习惯给别人供电，擅长让场子暖起来、让尴尬过去。你很少说自己需要什么，因为你在忙着照顾别人。所有人都觉得你很好相处，只有你自己知道你有多累。',
+      tags:['体贴','会来事','付出型'],
+      tip:'充电宝也得插电，别一直输出。'}
+  },
+  questions:[
+    {q:'婚礼开席，你发现整桌只认识新娘一个人——',opts:[
+      ['三句话内问到同桌人的名字，顺便加个微信','han'],
+      ['先安静吃两口，等旁边的人自然开口','slow'],
+      ['跟左右打个招呼，然后去新娘朋友那桌找熟人','save'],
+      ['开始计算敬完酒以后几点走比较合适','air'],
+      ['主动起个话题，免得整桌人低头刷手机','power']]},
+    {q:'聚餐已经四小时，有人提议「下一场 KTV」——',opts:[
+      ['可以，我知道附近哪家现在还有房','han'],
+      ['有点累，但今天聊得开心，再坐一会儿也行','slow'],
+      ['我先回家，今晚需要半小时不说话','save'],
+      ['一小时前我就在心里回家了，这次一定不跟','air'],
+      ['我先看看大家怎么回去，再决定要不要跟','power']]},
+    {q:'午睡醒来，微信上有 50 条未读——',opts:[
+      ['一条条回完，顺手把几个群的梗也接上','han'],
+      ['先回最熟的人，剩下的慢慢看','slow'],
+      ['只回有事找我的，拼单和闲聊先放着','save'],
+      ['标成已读，等晚上有精力再处理','air'],
+      ['先回那个发出去半小时还没人接的话','power']]},
+    {q:'周六 10:00，你自然醒，手机里没人找你——',opts:[
+      ['立刻组局：午饭、逛街、晚上再约一场','han'],
+      ['下午见一个熟人，上午和晚上留给自己','slow'],
+      ['一个人吃饭逛街，没人临时改计划就很舒服','save'],
+      ['关掉通知，今天谁也别想证明我在线','air'],
+      ['看看朋友谁最近需要帮助，顺便约出来坐坐','power']]},
+    {q:'23:12，朋友私聊你：「最近怎么有点冷淡？」——',opts:[
+      ['有点意外，我昨天还在群里分享视频','han'],
+      ['解释一下：我熟起来慢，但不是不想理你','slow'],
+      ['直接说：最近电不够，不是针对你','save'],
+      ['心想：看来我还是回得太多了','air'],
+      ['先道歉，再问是不是自己哪次没照顾到','power']]},
+    {q:'22:46，聚会散场，你独自坐上回家的车——',opts:[
+      ['翻刚加的好友，回想今天谁最有意思','han'],
+      ['回放自己说过的两句话，怀疑是不是不太得体','slow'],
+      ['车窗外的声音小下来，终于感觉自己回来了','save'],
+      ['默默决定，下次这种局就先不答应了','air'],
+      ['还在群里问：刚才那个住得远的到家了吗','power']]}
+  ]
+},
+{
+  id:'money', emoji:'💸', title:'你的花钱人格', sub:'钱包开口之前，你在想什么',
+  accent:'#B8860B', soft:'#FAF0DA',
+  types:{
+    wool:{name:'薅羊毛战略家',emoji:'🐑',quote:'我不是省钱，我是在打赢一场游戏。',
+      desc:'你对价格敏感得像装了雷达，凑单、比价、蹲券一套行云流水。省下来的钱让你有成就感，那是一种智力上的快乐，跟钱多少关系不大。你能记住半年前某件商品的历史最低价。',
+      tags:['精明','有耐心','会算计'],
+      tip:'时间也是成本，别为了 20 块花两个小时。'},
+    impulse:{name:'冲动快乐主义者',emoji:'🛍️',quote:'先买了再说，反正想买是真的。',
+      desc:'你的多巴胺走得很直接，喜欢就下手，快乐来得快。你不太纠结，也不太后悔，账单来了才安静两秒。你的购物车是一部心情日记。',
+      tags:['爽快','感性','活在当下'],
+      tip:'给自己设一个"冷静 24 小时"的规则，你会省下很多。'},
+    poor:{name:'精致穷选手',emoji:'🥂',quote:'钱可以少，质感不能将就。',
+      desc:'你会在某个方面极度讲究，宁可其他方面将就。你买的不是东西，是那种"我过得还不错"的感觉。一杯手冲、一支香薰、一个好看的杯子，就能撑起你一周的情绪。',
+      tags:['有审美','要质感','会生活'],
+      tip:'精致是给自己看的，不用为了拍照买单。'},
+    guard:{name:'存款守卫者',emoji:'🏦',quote:'卡里的数字，才是安全感。',
+      desc:'你花钱前要过三道心理关卡，能不买就不买。你不是抠，你只是知道没钱的滋味不好受。看着余额上涨的踏实感，比任何一件东西都让你安心。',
+      tags:['稳','自律','有安全感'],
+      tip:'钱是工具，偶尔花在自己身上，它才算完成使命。'},
+    exp:{name:'体验派玩家',emoji:'🎟️',quote:'东西会旧，经历不会。',
+      desc:'你更愿意为一次旅行、一顿好吃的、一场演出付钱。你的消费都在变成记忆，而不是堆在柜子里。你不囤东西，你攒故事。',
+      tags:['会玩','开放','重感受'],
+      tip:'体验很好，记得也留一点给未来的自己。'}
+  },
+  questions:[
+    {q:'20:15，你刷到一件很喜欢的外套，标价 899——',opts:[
+      ['先收藏，查历史价，等下一轮满减','wool'],
+      ['试穿视频看完三遍，今晚就下单','impulse'],
+      ['找同款平替，但面料和版型都不能差太多','poor'],
+      ['放进购物车，给自己 72 小时冷静期','guard'],
+      ['想象旅行穿它会拍多少照片，值得就买','exp']]},
+    {q:'23:48，待付款里有六件东西，最接近你的是——',opts:[
+      ['两件是凑满减的，优惠规则我算得刚刚好','wool'],
+      ['三件都是刚才刷到的，当时觉得非买不可','impulse'],
+      ['一盏灯、一个杯子，实用一般但摆在家里好看','poor'],
+      ['收藏了半年的东西，价格没变，我也还没付款','guard'],
+      ['演出票和一门体验课，实物反而没几件','exp']]},
+    {q:'朋友临时约饭，说那家店人均大概 300——',opts:[
+      ['先去翻团购，看看有没有四人餐或代金券','wool'],
+      ['地点发来，今晚开心最重要','impulse'],
+      ['可以去，接下来一周少喝两杯咖啡就行','poor'],
+      ['问能不能换一家，人均 100 也能好好聊天','guard'],
+      ['如果是种草很久的店，300 就当买次体验','exp']]},
+    {q:'工资到账，9:01 的手机银行提示刚亮起来——',opts:[
+      ['先把房租、固定储蓄和本月预算分别转走','guard'],
+      ['打开购物 App，挑个东西奖励上个月的我','impulse'],
+      ['算一下结余率，看看这个月又能多攒多少','wool'],
+      ['买下那支看了很久的香薰，让自己高兴两天','poor'],
+      ['先订一张车票，接下来的日子就有盼头了','exp']]},
+    {q:'2699 的快递拆开十分钟后，你的真实状态——',opts:[
+      ['又打开三个平台，确认自己是不是最低价买的','wool'],
+      ['爽，非常爽，拆快递这一刻就值回一半','impulse'],
+      ['把它摆好、调亮灯光，看着就很满足','poor'],
+      ['开始心疼余额，需要缓几天才能适应','guard'],
+      ['已经在想下次休假要不要再出去一趟','exp']]},
+    {q:'00:16，直播间里哪句话最容易让你停下付款的手——',opts:[
+      ['「满 300 减 50，再叠加店铺券」','wool'],
+      ['「只剩最后两小时，下播恢复原价」','impulse'],
+      ['「包装是限定款，随手拍都很出片」','poor'],
+      ['哪句都不太能，我退出直播间就冷静了','guard'],
+      ['「这条路线，一辈子总要去一次」','exp']]}
+  ]
+},
+{
+  id:'history', emoji:'📜', title:'你像历史里的谁', sub:'古人的脾气，可能长在你身上',
+  accent:'#2C5F7C', soft:'#E7F0F5',
+  types:{
+    libai:{name:'李白',emoji:'🍶',quote:'仰天大笑出门去，我辈岂是蓬蒿人。',
+      motto:'号青莲居士 · 唐',
+      desc:'你身上有股不肯被安排的劲。规矩不是不懂，是不想照做；路不是没有，是想自己走一遍。你情绪来得快，才华也藏不住，做事凭的是一口气，不是一张表。别人劝你稳一点，你听完还是出发了。',
+      tags:['自由','外放','不服管'],
+      tip:'浪漫需要一个兜底的人，那个人最好是你自己。',
+      like:'说走就走，说干就干，路上才想下一步。'},
+    sushi:{name:'苏轼',emoji:'🍜',quote:'竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。',
+      motto:'号东坡居士 · 宋',
+      desc:'你是那种"到哪儿都能活"的人。被贬了研究怎么吃，被难住了先睡一觉。你不是没有难过，只是难过之后还能端起一碗热汤。你的本事不在赢，而在于不管发生什么，都还愿意好好过日子。',
+      tags:['旷达','会生活','抗压'],
+      tip:'豁达是你的护身符，但别用它盖住真正的委屈。',
+      like:'天大的事，先吃饭，吃完再想办法。'},
+    zhuge:{name:'诸葛亮',emoji:'🪶',quote:'鞠躬尽瘁，死而后已。',
+      motto:'字孔明 · 三国',
+      desc:'你习惯把事扛在自己身上，因为交给别人你不放心。你脑子清楚、条理分明，答应的事一定做到，做不到就提前说。你的问题是，你太清楚"如果我不做会怎样"，所以最后总是你在做。',
+      tags:['缜密','责任心','能扛'],
+      tip:'事必躬亲的上限，就是你一个人的体力。',
+      like:'所有人都在等你的方案，而你也真的会给。'},
+    qingzhao:{name:'李清照',emoji:'🪷',quote:'此情无计可消除，才下眉头，却上心头。',
+      motto:'号易安居士 · 宋',
+      desc:'你的感受力比常人细一档。一句话的语气、一件旧物的纹路，你都能读出别人读不出的东西。你有审美，也有脾气；喜欢的东西会喜欢很久，散场之后要一个人慢慢消化。',
+      tags:['细腻','审美','情绪浓度高'],
+      tip:'敏感不是缺点，但要给情绪一条出口，别只在心里过。',
+      like:'所有情绪都要写下来才算真的过去。'},
+    taoyuan:{name:'陶渊明',emoji:'🌾',quote:'采菊东篱下，悠然见南山。',
+      motto:'名潜 · 东晋',
+      desc:'你早就看明白了一件事：热闹和成就不一定等于过得好。你主动退出了很多局，不是输了，是不想玩。你有一个自己搭起来的小世界——院子、书、酒、几株花，够你过很久。',
+      tags:['自洽','低耗','清醒'],
+      tip:'退得漂亮是一种本事，但别退到连想争取的都懒得争。',
+      like:'热闹是他们的，我回我的院子。'}
+  },
+  questions:[
+    {q:'周一早上，你突然有了七天假，还有一笔可自由安排的钱——',opts:[
+      ['当天就订票，先去一个没去过的地方','libai'],
+      ['把家收拾舒服，买食材，叫朋友来吃顿饭','sushi'],
+      ['先留一天，把拖着没解决的几件事处理掉','zhuge'],
+      ['关掉闹钟，整理旧照片，再写点一直没写的东西','qingzhao'],
+      ['去郊区找个小院住几天，最好还能种点菜','taoyuan']]},
+    {q:'16:20，朋友认真说「我最羡慕你的一点是……」你希望下一句是——',opts:[
+      ['「你好像真的敢按自己的想法活」','libai'],
+      ['「跟你在一起，再普通的一天也很舒服」','sushi'],
+      ['「这事交给你，我就不用再操心了」','zhuge'],
+      ['「有些我说不清的感受，你都懂」','qingzhao'],
+      ['「你一个人也把日子过得挺完整」','taoyuan']]},
+    {q:'周日 17:00，准备了半个月的短途旅行因暴雨取消——',opts:[
+      ['换目的地也走，或者先出门喝一杯再说','libai'],
+      ['转去菜市场买食材，晚上照样做顿好的','sushi'],
+      ['把攻略和天气重新看一遍，弄清哪里判断失误','zhuge'],
+      ['会失落很久，写一段东西才算真正翻篇','qingzhao'],
+      ['那就开窗听雨，本来也不是非去不可','taoyuan']]},
+    {q:'23:30，你点开朋友圈编辑页，最接近你的日常是——',opts:[
+      ['发路上的风景，配两句当下冒出来的感慨','libai'],
+      ['发今晚做的菜和抬头看到的云，不修饰太多','sushi'],
+      ['偶尔发项目落地或行业观察，日常很少写','zhuge'],
+      ['一首歌、一张有情绪的图，再配一小段文字','qingzhao'],
+      ['几个月不更新，偶尔只发一张新开的花','taoyuan']]},
+    {q:'20:00，一顿本来很期待的饭局，哪种人最让你想提前走——',opts:[
+      ['一直教别人怎么活，连点菜都要替他做主的人','libai'],
+      ['为一句玩笑反复记仇，整顿饭都在翻旧账的人','sushi'],
+      ['约好时间却临时失联，最后还轻描淡写的人','zhuge'],
+      ['拿别人的窘迫当笑料，还说自己只是直率的人','qingzhao'],
+      ['你不想喝酒还一直劝，非要把你拉进热闹的人','taoyuan']]},
+    {q:'想象六十岁的一个普通下午，你希望自己正在——',opts:[
+      ['在江边小城住一阵，随时还能收拾行李出发','libai'],
+      ['在熟悉的街上买菜，晚上有朋友来家里吃饭','sushi'],
+      ['还有人打电话来请教，你仍能帮年轻人解决点事','zhuge'],
+      ['在摆满旧书和旧物的房间里，慢慢整理手稿','qingzhao'],
+      ['在没人认识你的村子里浇花，手机整天没响','taoyuan']]}
+  ]
+},
+{
+  id:'market', emoji:'💵', title:'你的恋爱市值', sub:'六项能力，画一条市值折线',
+  accent:'#2E7D5B', soft:'#E7F3EC', kind:'score',
+  dims:['守时','共情','和好','财务','状态','规划'],
+  tiers:[
+    {min:12000,grade:'AAA',name:'蓝筹型',
+      comment:'沟通、情绪、生活秩序三样都在线，属于「介绍给朋友不心虚」的那一档。',
+      tags:['情绪稳定','沟通顺畅','生活有序'],
+      risk:'行情太好容易被追着跑，注意别把标准抬到没人够得着。',
+      compare:'一台成色不错的小型车'},
+    {min:9600,grade:'AA',name:'优质型',
+      comment:'偶尔犯懒，但关键时候靠得住。不惊艳，胜在长期持有不闹心。',
+      tags:['靠谱','有分寸','能商量'],
+      risk:'最大的风险是遇到不对的人时，你会先怀疑自己。',
+      compare:'一趟说走就走的旅行，加一台新手机'},
+    {min:7000,grade:'A',name:'稳健型',
+      comment:'你的好要相处三个月才看得出来，急脾气的人容易错过你。',
+      tags:['踏实','脾气好','慢热'],
+      risk:'估值偏低常常不是你的问题，是别人没耐心。',
+      compare:'一台高配笔记本'},
+    {min:4600,grade:'BB',name:'潜力型',
+      comment:'情绪和节奏都还没理顺，但底盘不差，属于正在修复的标的。',
+      tags:['有潜力','真实','待开发'],
+      risk:'短期波动大，建议先把自己养好再上架。',
+      compare:'一个月的房租'},
+    {min:0,grade:'B',name:'观察型',
+      comment:'不是不值钱，是还没开始营业。先把自己收拾明白，行情会变。',
+      tags:['先照顾自己','慢一点','未上市'],
+      risk:'最大的空头，是你自己。',
+      compare:'一张往返机票'}
+  ],
+  questions:[
+    {q:'电影 19:30 开场，19:22 你还堵在路上，大概会迟到十分钟——',opts:[
+      ['现在就说清楚到哪了，让对方先取票进场',5],
+      ['一路小跑，到了先认真道歉，再解释路况',4],
+      ['到了先说「今天堵得离谱」，不提自己出门晚了',2],
+      ['怕对方追问，路上没回，到了才发「我到了」',1],
+      ['我通常会提前很久到，宁愿在附近多坐半小时',3]]},
+    {q:'23:40，对方发来一句「今天有点累」——',opts:[
+      ['先问：是工作太多，还是有什么心事？',5],
+      ['直接回：地址发我，我给你点个热的外卖',4],
+      ['回一句「那早点睡，别玩手机了」',2],
+      ['开始复盘他最近哪里做得不对，才把自己搞这么累',1],
+      ['心里一紧，先想是不是今天哪句话让他不舒服',3]]},
+    {q:'凌晨 1:06，争吵刚结束，两个人都不想先说话——',opts:[
+      ['各自冷静半小时，再发「我们好好说下刚才的事」',5],
+      ['第二天照常问早，假装昨晚什么也没发生',2],
+      ['等对方先低头，他不来哄我就不开口',2],
+      ['必须把那句话到底谁错了当场说清楚',1],
+      ['嘴上说「没事，睡吧」，过几天还会想起这句',1]]},
+    {q:'工资刚到账，你打开记账软件，最接近的情况是——',opts:[
+      ['固定储蓄先转走，每笔大额支出我都知道去向',5],
+      ['有存款，但具体多少要现查，平时没细算',3],
+      ['基本月光，不过从不向别人借钱',2],
+      ['月光，还有两笔分期正在扣',1],
+      ['有投资也有负债，但现金流和账是清楚的',4]]},
+    {q:'第一次约会，离你出门还有二十分钟——',opts:[
+      ['衣服、头发和细节都检查一遍，这是基本尊重',5],
+      ['保证干净得体就行，不想为不出错折腾太久',4],
+      ['看当天状态，有时认真搭，有时套件衣服就走',2],
+      ['只有特别重要的约会才会认真收拾',1],
+      ['整体随意，但鞋、香味或配饰里总有一项会讲究',3]]},
+    {q:'周日 21:00，对方问「你以后想在哪个城市生活？」——',opts:[
+      ['我有大致计划，也能根据两个人的情况调整',5],
+      ['方向想过，具体去哪、什么时候去还没定',3],
+      ['先看工作和感情怎么发展，到了那步再说',2],
+      ['这个问题太远了，我现在不太想聊',1],
+      ['计划改过几次，但每次都比上一次更清楚',4]]}
+  ]
+}
+];
+
+/* ===== 深度分析：每个结论都能回到实际选项 ===== */
+const QUESTION_LENSES = {
+  animal:['恢复精力','群体位置','面对冒犯','生活秩序','关系底线','独处方式'],
+  work:['进入状态','会议角色','临时任务','同事情境','不可替代性','自我评价'],
+  social:['陌生社交','社交续航','回应方式','理想周末','关系误解','散场之后'],
+  money:['价格决策','消费偏好','社交支出','工资流向','买后心理','消费触发'],
+  history:['理想时间','自我认同','面对无力','表达方式','相处底线','人生归处']
+};
+
+const QUESTION_SCENES = {
+  animal:['周五 22:47 · 出租屋','周六 12:10 · 火锅店','周日 18:32 · 微信对话框','周一 07:50 · 出门前','周三 23:18 · 睡前对话','周六 10:30 · 没有安排的一天'],
+  work:['08:55 · 刚到工位','10:20 · 会议室','16:58 · 下班前两分钟','14:05 · 部门群','休假回来 · 09:03','23:40 · 年终总结'],
+  social:['19:00 · 婚礼同桌','22:30 · 聚餐散场前','午睡醒来 · 微信','周六 10:00 · 自然醒','23:12 · 朋友私聊','22:46 · 回家的车上'],
+  money:['20:15 · 刷到一件外套','23:48 · 待付款页面','周五 19:30 · 临时饭局','10日 09:01 · 工资到账','21:20 · 刚拆完快递','00:16 · 直播间'],
+  history:['周一 09:00 · 突然有了七天假','16:20 · 朋友的一句真心话','周日 17:00 · 旅行取消','23:30 · 朋友圈编辑页','20:00 · 一顿饭局','某个下午 · 想象六十岁'],
+  market:['19:22 · 赴约路上','23:40 · 对方发来微信','01:06 · 争吵之后','工资日 · 记账软件','18:40 · 第一次约会前','周日 21:00 · 聊到以后']
+};
+
+const OPTION_READS = {
+  animal:[
+    {capy:'你把休息当成恢复，而不是做完正事后的奖励',cat:'独处是你收回边界、恢复掌控感的方式',dog:'你的能量主要来自与人的连接',fox:'你习惯先把生活重新纳入秩序',wolf:'你不需要热闹来确认自己过得好不好'},
+    {capy:'你更看重舒服，而不是掌控流程',cat:'你嘴上说随意，其实一直在观察现场',dog:'你会自然接过照顾别人的角色',fox:'你通过安排细节降低不确定性',wolf:'再热闹的局，你也会给自己留一个出口'},
+    {capy:'你不会轻易让别人的评价长期占用情绪',cat:'你未必当场回击，但很在意自己被怎样对待',dog:'冲突发生时，你会先检查自己是否有问题',fox:'你更习惯当场划清规则和边界',wolf:'你不争一时输赢，但会重新决定关系距离'},
+    {capy:'你重视实用和舒适，胜过表面的整齐',cat:'你会把环境调整成真正适合自己的样子',dog:'你的生活空间也为别人预留了位置',fox:'秩序感让你安心，你倾向于提前消除混乱',wolf:'你通过减少占有来保持生活清爽'},
+    {capy:'你希望在压力下也有慢慢思考的权利',cat:'你需要足够的安静来确认一段关系是否舒适',dog:'你最怕自己的热情得不到同等回应',fox:'你不喜欢模糊和试探，更偏好明确的规则',wolf:'亲密不能吞掉你的个人节奏'},
+    {capy:'你敢把时间留白，不急着证明效率',cat:'你独处时并非空白，感受和想象一直很活跃',dog:'即使独处，你也倾向于保持一点对外连接',fox:'空闲时你依然通过完成事情获得满足',wolf:'你的满足感更多来自内在，而不是外界安排'}
+  ],
+  work:[
+    {juan:'你会主动进入状态，用提前规划换取掌控感',fish:'你懂得管理自己的工作节奏，而非全天候待命',fire:'你对团队情绪很敏感，会提前处理潜在摩擦',ghost:'你倾向于低曝光开始一天，把精力留给执行',patch:'你的工作边界容易被他人的需求优先占据'},
+    {juan:'你在会议里寻找结论和下一步，而不只是参与讨论',fish:'你会保留精力，只在真正需要时投入',fire:'你习惯读取会场关系，承担隐性协调工作',ghost:'你用少说和稳定执行降低职场消耗',patch:'你容易因为能补位而成为默认的人力资源'},
+    {juan:'临时变化会立刻被你转成计划和排期',fish:'你会先确认优先级，而不是无条件接收新任务',fire:'你不仅接任务，还会照顾执行者的情绪成本',ghost:'你更倾向默默消化变化，很少公开讨价还价',patch:'你对自己会成为最后接手的人已有预期'},
+    {juan:'你更关注系统漏洞，而不是个人情绪',fish:'你能区分他人处境和自己的责任边界',fire:'你愿意投入额外精力维护同事尊严和团队合作',ghost:'你选择不卷入，不代表你没有看见',patch:'你会用共同承担来减少他人的压力'},
+    {juan:'你的高投入让工作容易形成对你的路径依赖',fish:'你把工作和生活切得较开，但也因此降低可见度',fire:'你承担了协调成本，团队对你有情绪依赖',ghost:'你的低干扰工作方式让存在感相对有限',patch:'你的补位价值会在缺席时突然显现'},
+    {juan:'你更认可超出预期的成果，而不是仅仅完成任务',fish:'你把稳定心态也视为一种职业能力',fire:'你看得见自己避免冲突和修复关系的隐性贡献',ghost:'你以长期稳定、少出差错作为核心价值',patch:'你清楚自己解决了许多没有名字的工作'}
+  ],
+  social:[
+    {han:'你会把陌生场合视为连接机会，而不是压力来源',slow:'你先观察安全感，再决定投入多少自己',save:'你会快速寻找低消耗的社交位置',air:'你进入陌生局之前就已经开始计算退出成本',power:'你把别人的自在也当成了自己的任务'},
+    {han:'社交会持续给你供能，而不是单纯耗电',slow:'你享受连接，但仍需要一定的恢复时间',save:'你清楚自己的续航边界，会主动寻找安静',air:'你的社交电量消耗得比别人以为的更快',power:'你最后还在照顾别人，容易低估自己的消耗'},
+    {han:'你倾向于及时、完整地维持互动热度',slow:'你按关系深浅分配回应的优先级',save:'你会有选择地回应，避免被消息牵着走',air:'你允许互动暂停，等自己恢复后再处理',power:'你更容易被无人接话的场面触发责任感'},
+    {han:'你需要密集的外界刺激来获得满足',slow:'你在亲密关系和独处之间寻找平衡',save:'你把完整的独处视为高质量生活的一部分',air:'你通过切断通知来保护自己的内在秩序',power:'你的休息仍常与他人需求绑定'},
+    {han:'你用持续在线维持关系，不容易被误解为冷淡',slow:'你的热络来得慢，外界可能误判你的投入',save:'你把自己的低电量解释得很清楚，但未必人人都懂',air:'你用疏离保护自己，也会减少被理解的机会',power:'你习惯先修复别人的感受，再处理自己的委屈'},
+    {han:'散场后你仍在整理连接，兴奋还能延续',slow:'你会回放互动细节，确认自己是否表达得当',save:'安静对你来说不是空虚，而是恢复',air:'你会用减少下一次社交来补偿本次消耗',power:'你把照顾延伸到了社交结束之后'}
+  ],
+  money:[
+    {wool:'你愿意用等待换取更优价格，价格本身就是决策的一部分',impulse:'你先确认喜欢，再让预算去适应欲望',poor:'你会找平替，但不愿放弃商品带来的质感',guard:'你需要时间确认这笔支出不会破坏安全感',exp:'你更关注购买之后能获得什么经历'},
+    {wool:'你的消费快感部分来自规则利用和节省本身',impulse:'即时的情绪触发很容易转化为真实订单',poor:'你愿意为氛围和审美支付实用之外的溢价',guard:'你即使有明确需求，也会延长决策周期',exp:'你倾向于把钱转成记忆，而不是固定资产'},
+    {wool:'你会主动寻找优惠来降低社交支出',impulse:'你把当下的开心放在预算约束之前',poor:'你愿意保留体验，再用其他消费来对冲',guard:'你会先评估价格，再决定是否参与',exp:'只要体验足够独特，你接受较高的单次成本'},
+    {wool:'你会把资金分配也当成一场优化游戏',impulse:'发薪日容易成为奖励自己的触发点',poor:'你会优先满足一个能提升日常质感的小愿望',guard:'你先建立安全垫，再考虑消费',exp:'你更愿意提前购买未来的期待'},
+    {wool:'买后仍会复核价格，说明你在意的是决策是否最优',impulse:'购买本身就能带来直接满足，后悔来得较晚',poor:'物品提供的审美和情绪价值会延续到使用中',guard:'大额支出后的不适，来自安全感账户被动用',exp:'一次消费很快会变成对下一次体验的规划'},
+    {wool:'满减规则比商品本身更容易激活你的参与欲',impulse:'稀缺倒计时容易压缩你的理性决策时间',poor:'视觉呈现和分享价值会显著提高你的购买意愿',guard:'你对促销触发相对免疫，更重视真实需求',exp:'关于独特人生经历的叙事最容易打动你'}
+  ],
+  history:[
+    {libai:'你首先想到的是扩展世界，而不是把生活安排好',sushi:'你会把资源转成可分享的日常幸福',zhuge:'即使拥有自由，你仍先处理未完成的责任',qingzhao:'你需要通过整理和表达来保存自己的经验',taoyuan:'你更愿意降低世界复杂度，而非增加占有'},
+    {libai:'你希望自由度被认可，这是你重要的自我价值来源',sushi:'你在意的不只是成就，还有与人相处时的温度',zhuge:'可靠和可托付是你很重的自我要求',qingzhao:'被理解比被赞美更能触到你',taoyuan:'你希望内在自足被看见，而不是被外界推着走'},
+    {libai:'你会用强烈情绪完成代谢，再重新出发',sushi:'你擅长借具体生活把自己从无力感里捞出来',zhuge:'你倾向把不可控拆成可以复盘的部分',qingzhao:'你的情绪需要被表达，才会真正完成消化',taoyuan:'你通过降低执念来减少事情对你的控制'},
+    {libai:'你用情绪浓度和即时感受标记生活',sushi:'你更关心真实日常，而不是维持某种人设',zhuge:'你对外呈现的大多是成果、判断和可验证的信息',qingzhao:'你需要审美和情绪共同构成表达',taoyuan:'你不依赖外部反馈来确认生活状态'},
+    {libai:'过度约束会迅速激发你的反抗和离开冲动',sushi:'你重视豁达，不喜欢让小事长期污染关系',zhuge:'你最不能接受承诺失效，因为那会破坏整个秩序',qingzhao:'粗糙的表达会直接碰到你的感受和审美底线',taoyuan:'你会警惕别人以热闹或机会之名占用你的生活'},
+    {libai:'你希望晚年仍保留流动和出发的可能',sushi:'你把人际温度和生活便利看作长期幸福的基础',zhuge:'你希望持续有价值，而不是彻底退出责任',qingzhao:'你理想的生活保留记忆、审美和私人时间',taoyuan:'你最终追求的是低干扰、可自主的生活'}
+  ]
+};
+
+const MARKET_READS = [
+  ['你会提前管理别人的等待，也是在管理自己的信用','你重视歉意，但事前沟通还可以更主动','解释外部原因能缓和场面，却不能完全替代守时','沉默到达会让对方独自消化不确定性','守时很稳，但过早出门也可能是在替焦虑付成本'],
+  ['你先辨认情绪来源，再决定怎么回应','你用具体行动表达关心，但对方的需求未必是外卖','回应简短不等于冷漠，只是共情深度有限','把关心转成纠错，容易让对方更加疲惫','你能察觉关系变化，但容易先把责任归到自己身上'],
+  ['你愿意给情绪降温，也有主动修复关系的能力','翻篇能减少消耗，但未解决的问题可能重复出现','等待对方主动会把修复权交出去，也保护自己免于碰壁','你重视是非，但争对错有时会挤掉真实感受','表面结束、内心记账会让旧情绪持续产生利息'],
+  ['你既有安全垫，也知道资金去向，财务可预期性较高','你有储备意识，但模糊的账目会削弱判断','你不依赖借贷是优势，但缺少缓冲会放大意外','分期不一定是问题，关键是现金流是否长期紧张','你能同时看到资产和负债，这比只看余额更成熟'],
+  ['你把收拾自己视为对场合和他人的尊重','你追求低风险的得体，稳定但不刻意','你会按状态分配精力，只是不同场合的表现波动较大','你的外在管理依赖场合，日常一致性相对不足','你有明确的个人标准，不会平均照顾所有细节'],
+  ['你既能做计划，也允许现实修改它','你有方向感，但执行细节仍依赖环境和心情','灵活性较高，不过长期目标容易缺少抓手','回避远期问题能减轻当下压力，也会积累不确定','你一直在修正计划，说明你没有放弃，只是稳定度仍不足']
+];
+
+const DEEP_READS = {
+  animal:{
+    capy:{way:'用低反应换情绪稳定',need:'不被催促，也不被强行表态'},cat:{way:'用距离筛选真正安全的关系',need:'亲近之后仍然保得住自己'},dog:{way:'用付出来确认连接是否牢固',need:'被需要，也被同等在意'},fox:{way:'用预判和规划降低不确定性',need:'事情可控，承诺可兑现'},wolf:{way:'用独处保存能量和判断力',need:'关系不必多，但必须有分寸'}
+  },
+  work:{
+    juan:{way:'用推进事情获得确定感',need:'努力被看见，成果有回音'},fish:{way:'用边界感保护工作之外的生活',need:'投入和回报大体对等'},fire:{way:'先处理情绪，再处理问题',need:'团队不失控，自己也不被耗尽'},ghost:{way:'用稳定交付替代职场表演',need:'安静做事也能被公平评价'},patch:{way:'用补位维持整个系统运转',need:'可靠不被当成理所当然'}
+  },
+  social:{
+    han:{way:'用主动破冰换取连接',need:'被回应，也有人真正接住热闹'},slow:{way:'用观察降低关系风险',need:'别人愿意等你熟起来'},save:{way:'用配额管理社交消耗',need:'独处不会被误解为拒绝'},air:{way:'用低暴露维持内在秩序',need:'不被迫热闹，也不被强行打开'},power:{way:'用照顾别人维持场域温度',need:'自己疲惫时也能被接住'}
+  },
+  money:{
+    wool:{way:'用信息和规则换取掌控感',need:'每一笔钱都花得明白'},impulse:{way:'用即时消费确认快乐',need:'情绪有出口，生活有奖励'},poor:{way:'用质感维持生活的体面',need:'有限预算里仍能保留自我'},guard:{way:'用储蓄对冲未来的不确定',need:'安全感，以及随时可动用的余地'},exp:{way:'用经历扩展人生的宽度',need:'生活不只是一串账单'}
+  },
+  history:{
+    libai:{way:'用行动和表达抵抗束缚',need:'自由，以及不带条件的热爱'},sushi:{way:'用具体生活化解外部波动',need:'境遇再差也能把日子过下去'},zhuge:{way:'用责任和秩序对抗失控',need:'有人可信任，也有人可托付'},qingzhao:{way:'用感受与文字保存经验',need:'被细腻地理解，而非笼统地安慰'},taoyuan:{way:'用退出无效竞争换取自洽',need:'生活自主，边界安静'}
+  }
+};
+
+/* ===== 状态 ===== */
+const state = {view:'home', quiz:null, idx:0, answers:[], choices:[], saved:false, shared:false, resultId:null, shareUrl:'', publishPromise:null};
+const view = document.getElementById('view');
+const sheet = document.getElementById('sheet');
+const toastEl = document.getElementById('toast');
+const STORE_KEY = 'youdianzhun_results_v1';
+let toastTimer = null;
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('on'), 1900);
+}
+
+/* ===== 首页与本地记录 ===== */
+function quizIcon(id){
+  const paths = {
+    animal:'<circle cx="8" cy="8" r="2.4"/><circle cx="16" cy="8" r="2.4"/><circle cx="5" cy="14" r="2.2"/><circle cx="19" cy="14" r="2.2"/><path d="M8 20c0-3 1.8-5 4-5s4 2 4 5c0 2.2-1.7 3.5-4 3.5S8 22.2 8 20Z"/>',
+    work:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5c0-1 .8-2 2-2h4c1.2 0 2 1 2 2v2M3 12c5 2.5 13 2.5 18 0M10 13h4"/>',
+    social:'<rect x="2" y="7" width="19" height="11" rx="3"/><path d="M22 11v4M6 10.5v4M10 10.5v4M14 10.5v4"/>',
+    money:'<circle cx="12" cy="12" r="9"/><path d="M8 8.5c1-1 6-1.2 6 1.2 0 2.8-5.5 1.3-5.5 4.3 0 2.3 5 2.4 6.5.7M12 5.5v13"/>',
+    history:'<path d="M6 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V4a1 1 0 0 1 1-1Z"/><path d="M8 17h12M9 7h7M9 11h5"/>',
+    market:'<path d="M3 18 8 13l3 3 8-9"/><path d="M14 7h5v5M4 3v18h17"/>'
+  };
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[id]}</svg>`;
+}
+
+function getHistory(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }catch(e){ return []; }
+}
+function latestFor(id){ return getHistory().find(x=>x.quizId===id); }
+function saveResult(label, emoji){
+  if(state.saved || state.shared) return;
+  state.saved = true;
+  try{
+    const list = getHistory();
+    list.unshift({quizId:state.quiz.id, quizTitle:state.quiz.title, label, emoji, at:Date.now()});
+    localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0,12)));
+  }catch(e){ /* 隐私模式下仍可正常测评，只是不保留记录 */ }
+}
+
+function renderHome(){
+  const cards = QUIZZES.map((q,i)=>{
+    const last = latestFor(q.id);
+    return `<button class="qcard" data-act="open" data-id="${q.id}" style="--card-accent:${q.accent};--card-soft:${q.soft}">
+      <span class="num">0${i+1}</span>
+      <span class="emo">${quizIcon(q.id)}</span>
+      <span class="txt"><b>${q.title.replace(/^你的/,'')}</b><small>${q.sub}</small></span>
+      <span class="go">开始测试 <span>↗</span></span>
+      ${last?`<span class="last">上次 · ${last.label}</span>`:''}
+    </button>`;
+  }).join('');
+
+  view.innerHTML = `
+    <header class="sitehead">
+      <div class="brand"><span class="brandmark">准</span><span class="brandname">有点准</span></div>
+      <div class="headacts"><button class="textbtn" data-act="history">我的结果</button><button class="textbtn" data-act="about">关于</button></div>
+    </header>
+    <main class="hero anim">
+      <div class="kicker">自我观察系列 · VOL. 01</div>
+      <h1>别急着定义自己，<br><span class="mark">先测着玩。</span></h1>
+      <p>从下班前两分钟，到深夜没回的那条微信。<br>这些答案没有对错，但多少有点像你。</p>
+      <div class="hero-foot"><span>36 个生活瞬间</span><span>每组约 1 分钟</span><span>无需登录</span></div>
+      <div class="sectiontitle"><b>选一个，开始</b><span>06 QUIZZES</span></div>
+      <div class="grid">${cards}</div>
+      <footer class="note"><span>结果仅供娱乐，不作专业判断。<br>最近记录保存在本机；分享结果会保存到服务器。</span><span class="footbrand">有点准 © 2026</span></footer>
+    </main>`;
+}
+
+function closeSheet(){ sheet.innerHTML=''; }
+function openAbout(){
+  sheet.innerHTML = `<div class="sheetback" data-sheet="close">
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="关于有点准">
+      <div class="sheethead"><b>关于有点准</b><button class="iconbtn" data-sheet="close" aria-label="关闭">×</button></div>
+      <p>这里放着六组关于日常选择的小测试。题目没有标准答案，结果也不负责定义你，只是换个角度看看自己。</p>
+      <p>结果计算在浏览器里完成。完成答题后会生成结果记录，用于链接分享和后台统计；不收集姓名、手机号等身份信息。最近 12 条结果摘要保存在当前设备，随时可以清空。</p>
+      <p>娱乐归娱乐，别拿结果给自己或别人下结论。</p>
+    </section>
+  </div>`;
+}
+function openHistory(){
+  const list = getHistory();
+  const rows = list.map(item=>{
+    const d = new Date(item.at);
+    const date = `${d.getMonth()+1}.${String(d.getDate()).padStart(2,'0')}`;
+    return `<div class="hrow"><span class="hemoji">${item.emoji || '✦'}</span><span class="hinfo"><b>${item.label}</b><small>${item.quizTitle}</small></span><span class="hdate">${date}</span></div>`;
+  }).join('');
+  sheet.innerHTML = `<div class="sheetback" data-sheet="close">
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="我的测评结果">
+      <div class="sheethead"><b>我的结果</b><button class="iconbtn" data-sheet="close" aria-label="关闭">×</button></div>
+      ${list.length?rows:'<div class="empty">还没有结果。<br>先测一组，回来就能在这里看到。</div>'}
+      ${list.length?'<button class="clearbtn" data-sheet="clear">清空本机记录</button>':''}
+    </section>
+  </div>`;
+}
+
+sheet.addEventListener('click', e=>{
+  const trigger = e.target.closest('[data-sheet]');
+  if(!trigger) return;
+  if(trigger.dataset.sheet==='clear'){
+    try{ localStorage.removeItem(STORE_KEY); }catch(err){}
+    openHistory();
+    if(state.view==='home') renderHome();
+    toast('本机记录已清空');
+  }else if(trigger.classList.contains('sheetback') && e.target!==trigger){
+    return;
+  }else{
+    closeSheet();
+  }
+});
+
+/* ===== 答题 ===== */
+function renderQuiz(){
+  const q = state.quiz;
+  const total = q.questions.length;
+  const idx = state.idx;
+  const cur = q.questions[idx];
+  const pct = Math.round(idx / total * 100);
+  const letters = ['A','B','C','D','E','F'];
+
+  const opts = cur.opts.map((o,i)=>`
+    <button class="opt" data-act="pick" data-i="${i}">
+      <span class="k">${letters[i]}</span>
+      <span class="t">${o[0]}</span>
+    </button>`).join('');
+
+  view.innerHTML = `
+    <div class="topbar">
+      <button class="iconbtn" data-act="back" aria-label="返回">←</button>
+      <div class="track"><div class="fill" style="width:${pct}%;background:${q.accent}"></div></div>
+      <div class="count">${idx+1}/${total}</div>
+    </div>
+    <div class="qwrap anim">
+      <div class="qnum" style="color:${q.accent}">${q.title} · 第 ${idx+1} 题</div>
+      <div class="scene">${QUESTION_SCENES[q.id][idx]}</div>
+      <div class="qtext">${cur.q}</div>
+      <div class="opts">${opts}</div>
+    </div>`;
+
+  view.style.setProperty('--accent', q.accent);
+  view.style.setProperty('--soft', q.soft);
+}
+
+/* ===== 结果 ===== */
+function tally(){
+  const scores = {};
+  Object.keys(state.quiz.types).forEach(k=>scores[k]=0);
+  state.answers.forEach(k=>{ scores[k] = (scores[k]||0)+1; });
+  const order = Object.keys(state.quiz.types);
+  const sorted = order.slice().sort((a,b)=> scores[b]-scores[a] || order.indexOf(a)-order.indexOf(b));
+  const total = state.answers.length || 1;
+  return {top:sorted[0], second:sorted[1], pct: Math.round(scores[sorted[0]]/total*100), scores};
+}
+
+function selectedChoices(q){
+  return state.answers.map((key,qi)=>{
+    const opts = q.questions[qi].opts;
+    const oi = Number.isInteger(state.choices[qi]) ? state.choices[qi] : Math.max(0, opts.findIndex(o=>o[1]===key));
+    return {key, qi, oi, lens:QUESTION_LENSES[q.id][qi], text:opts[oi][0], read:OPTION_READS[q.id][qi][key]};
+  });
+}
+
+function renderMix(q, scores, ordered){
+  const shown = ordered.filter(k=>scores[k]>0);
+  const bars = shown.map((k,i)=>`<span style="width:${scores[k]/state.answers.length*100}%;background:${q.accent};opacity:${Math.max(.3,1-i*.16)}"></span>`).join('');
+  const labels = shown.map(k=>`<span><b>${q.types[k].name}</b> ${scores[k]} 票</span>`).join('');
+  return `<div class="block anim" style="animation-delay:.04s"><h3>结果构成 · 六题计票</h3><div class="mixbar">${bars}</div><div class="mixlabels">${labels}</div><div class="method">只统计你这次的选择；出现同票时，会同时标出并列类型。</div></div>`;
+}
+
+function renderEvidence(q, top, second){
+  const all = selectedChoices(q);
+  const primary = all.filter(x=>x.key===top);
+  const secondary = all.filter(x=>x.key===second);
+  const rest = all.filter(x=>x.key!==top && x.key!==second);
+  let picks = primary.length>1 ? [primary[0],primary[1],secondary[0]||rest[0]] : [primary[0],secondary[0],rest[0]||secondary[1]];
+  const used = new Set();
+  picks = picks.filter(x=>x && !used.has(x.qi) && used.add(x.qi));
+  for(const x of all){ if(picks.length>=3) break; if(!used.has(x.qi)){ used.add(x.qi); picks.push(x); } }
+  const rows = picks.map((x,i)=>{
+    const label = x.key===top ? (i===0?'关键一票':'再次印证') : '反差线索';
+    return `<div class="evidence"><span class="etag">${label} · 第 ${x.qi+1} 题 / ${x.lens}</span><span class="echoice">“${x.text}”</span><span class="eread">${x.read}。</span></div>`;
+  }).join('');
+  return `<div class="block anim" style="animation-delay:.1s"><h3>这三个答案，拼出了你的结果</h3>${rows}</div>`;
+}
+
+function blendAnalysis(q, top, second, scores){
+  const a = DEEP_READS[q.id][top];
+  const b = DEEP_READS[q.id][second];
+  if(scores[second]===0) return `你的六次选择都指向同一套方式：${a.way}。这次结果很集中，但它仍然只代表你在这组情境里的偏好。`;
+  if(scores[top]===scores[second]) return `${q.types[top].name}与${q.types[second].name}同票：你既会${a.way}，也会${b.way}。这不是互相矛盾，而是你会按场景切换策略。`;
+  return `你的主策略是“${a.way}”；辅助策略是“${b.way}”。${q.types[second].name}拿到 ${scores[second]} 票，说明它会在特定情境里补位，而不是取代主结果。`;
+}
+
+function resultActions(){
+  if(state.shared){
+    return `<div class="result-actions"><button class="btn primary wide" data-feature="go-home">我也要测一次</button><button class="btn wide" data-feature="share-result">分享这个测评</button></div>`;
+  }
+  return `<div class="result-actions">
+    <button class="btn primary wide" data-feature="poster">保存结果长图</button>
+    <button class="btn" data-feature="copy-link">复制结果链接</button>
+    <button class="btn" data-feature="share-result">分享</button>
+    <button class="btn gift wide" data-feature="rate">好评有礼 · 解锁隐藏人格签</button>
+    <button class="btn wide" data-feature="retake">再测一次</button>
+    <button class="textbtn wide" data-feature="go-home">返回首页</button>
+    <div class="linkstatus" id="linkStatus">正在生成可分享的结果链接…</div>
+  </div>`;
+}
+
+function renderResult(){
+  const q = state.quiz;
+  if(q.kind==='score'){ renderScoreResult(); return; }
+  const {top, second, pct, scores} = tally();
+  const ordered = Object.keys(q.types).sort((a,b)=>scores[b]-scores[a] || Object.keys(q.types).indexOf(a)-Object.keys(q.types).indexOf(b));
+  const tied = ordered.filter(k=>scores[k]===scores[top]);
+  const t = q.types[top];
+  const t2 = q.types[second];
+  const displayName = tied.length>1 ? tied.slice(0,2).map(k=>q.types[k].name).join(' × ') : t.name;
+  const deep = DEEP_READS[q.id][top];
+  const tags = t.tags.map(x=>`<span class="tag">${x}</span>`).join('');
+  const purityText = tied.length>1 ? `双主导 · 各 ${scores[top]} / ${state.answers.length} 票` : `主导倾向 <b>${pct}%</b> · ${scores[top]} / ${state.answers.length} 票`;
+
+  view.innerHTML = `
+    <div class="result">
+      <div class="resulthead"><button class="iconbtn" data-act="home" aria-label="返回首页">←</button><span class="resultbrand">有点准 · ${q.title.replace(/^你的/,'')}</span><button class="textbtn" data-act="history">记录</button></div>
+      <div class="rhero anim" style="background:linear-gradient(160deg,${q.soft},#fff 78%)">
+        <div class="ring"></div>
+        <div class="remoji">${t.emoji}</div>
+        <div class="rlabel">${tied.length>1?'你的并列结果':'你的主导结果'}</div>
+        <div class="rname" style="color:${q.accent}">${displayName}</div>
+        ${t.motto?`<div class="motto">${t.motto}</div>`:''}
+        <div class="rquote${t.motto?' serif':''}">${t.quote}</div>
+        <div class="purity">${purityText}</div>
+      </div>
+
+      ${renderMix(q,scores,ordered)}
+
+      <div class="block anim" style="animation-delay:.07s">
+        <h3>你的行为逻辑</h3>
+        <div class="logicgrid"><div class="logicitem"><span>表层策略</span><b>${deep.way}</b></div><div class="logicitem"><span>底层需求</span><b>${deep.need}</b></div></div>
+        <p class="blend">${blendAnalysis(q,top,second,scores)}</p>
+      </div>
+
+      ${renderEvidence(q,top,second)}
+
+      <div class="block anim" style="animation-delay:.13s">
+        <h3>性格侧写</h3>
+        <p>${t.desc}</p>
+        <div class="tags" style="margin-top:14px">${tags}</div>
+      </div>
+
+      ${t.like?`<div class="block anim" style="animation-delay:.15s">
+        <h3>你们最像的地方</h3>
+        <p>${t.like}</p>
+      </div>`:''}
+
+      <div class="block anim" style="animation-delay:.17s">
+        <h3>一句提醒</h3>
+        <div class="tip"><span class="ic">🕯️</span><p>${t.tip}</p></div>
+      </div>
+
+      <div class="grade anim" style="animation-delay:.19s">以上只解释你这次的作答，不是对你人格的永久定论。</div>
+
+      ${resultActions()}
+    </div>`;
+
+  saveResult(displayName, t.emoji);
+  if(!state.shared) prepareResultShare();
+}
+
+/* ===== 估值型结果 ===== */
+function scoreOf(){
+  const q = state.quiz;
+  const rows = state.answers.map((s,i)=>({
+    dim: q.dims[i],
+    score: Number(s),
+    value: 500 + Number(s) * 2600
+  }));
+  const total = rows.reduce((a,r)=>a+r.score,0);
+  const mean = Math.round(rows.reduce((a,r)=>a+r.value,0) / rows.length / 100) * 100;
+  let tier = q.tiers[q.tiers.length-1];
+  for(const t of q.tiers){ if(mean>=t.min){ tier = t; break; } }
+  return {rows, total, mean, tier};
+}
+
+/* 折线图：六项能力各自对应的市值 */
+function buildChart(rows, accent){
+  const W = 340, H = 208;
+  const pl = 30, pr = 16, pt = 26, pb = 36;
+  const yMin = 2000, yMax = 15000;
+  const iw = W - pl - pr, ih = H - pt - pb;
+  const xOf = i => pl + iw * i / (rows.length - 1);
+  const yOf = v => pt + ih - (v - yMin) / (yMax - yMin) * ih;
+
+  const pts = rows.map((r,i)=>[xOf(i), yOf(r.value)]);
+  const d = pts.map((p,i)=>(i?'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const base = (pt + ih).toFixed(1);
+  const area = d + ` L${pts[pts.length-1][0].toFixed(1)} ${base} L${pts[0][0].toFixed(1)} ${base} Z`;
+  const gid = 'g' + Math.random().toString(36).slice(2,7);
+
+  const grid = [4000, 8000, 12000].map(v=>{
+    const y = yOf(v).toFixed(1);
+    return `<line class="grid" x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}"/>` +
+           `<text class="glabel" x="${pl-8}" y="${(+y+3).toFixed(1)}" text-anchor="end">$${v/1000}k</text>`;
+  }).join('');
+
+  const startLabel = `<text class="axis" x="${pl-8}" y="${(pt+ih+3).toFixed(1)}" text-anchor="end">$2k</text>`;
+
+  const dots = rows.map((r,i)=>{
+    const [x,y] = pts[i];
+    return `<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"
+      fill="#fff" stroke="${accent}" stroke-width="2.2"
+      style="animation-delay:${(0.55 + i*0.09).toFixed(2)}s"/>`;
+  }).join('');
+
+  const xlabels = rows.map((r,i)=>{
+    const [x] = pts[i];
+    return `<text class="xlabel" x="${x.toFixed(1)}" y="${(pt+ih+22).toFixed(1)}" text-anchor="middle">${r.dim}</text>`;
+  }).join('');
+
+  const maxI = rows.reduce((m,r,i)=> rows[m].value >= r.value ? m : i, 0);
+  const minI = rows.reduce((m,r,i)=> rows[m].value <= r.value ? m : i, 0);
+  const maxTag = `<text class="peak" x="${pts[maxI][0].toFixed(1)}" y="${(pts[maxI][1]-12).toFixed(1)}"
+      text-anchor="middle" fill="${accent}">$${rows[maxI].value.toLocaleString('en-US')}</text>`;
+  const minTag = `<text class="trough" x="${pts[minI][0].toFixed(1)}" y="${(pts[minI][1]+19).toFixed(1)}"
+      text-anchor="middle">$${rows[minI].value.toLocaleString('en-US')}</text>`;
+
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="恋爱市值折线图">
+    <defs>
+      <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity=".26"/>
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    ${grid}${startLabel}
+    <path class="area" d="${area}" fill="url(#${gid})"/>
+    <path class="line" d="${d}" stroke="${accent}" pathLength="100"/>
+    ${dots}
+    ${maxTag}${minTag}
+    ${xlabels}
+  </svg>`;
+}
+
+function renderScoreResult(){
+  const q = state.quiz;
+  const {rows, mean, tier} = scoreOf();
+  const tags = tier.tags.map(x=>`<span class="tag">${x}</span>`).join('');
+  const best = rows.reduce((a,b)=> a.value>=b.value ? a : b);
+  const worst = rows.reduce((a,b)=> a.value<=b.value ? a : b);
+  const bi = rows.indexOf(best), wi = rows.indexOf(worst);
+  const boi = state.choices[bi] || 0, woi = state.choices[wi] || 0;
+  const gap = best.value - worst.value;
+  const stability = gap<4000?'走势平稳':gap<8000?'温和波动':'高波动';
+
+  view.innerHTML = `
+    <div class="result">
+      <div class="resulthead"><button class="iconbtn" data-act="home" aria-label="返回首页">←</button><span class="resultbrand">有点准 · ${q.title.replace(/^你的/,'')}</span><button class="textbtn" data-act="history">记录</button></div>
+      <div class="rhero anim" style="background:linear-gradient(160deg,${q.soft},#fff 78%)">
+        <div class="ring"></div>
+        <div class="remoji">💵</div>
+        <div class="rlabel">综合恋爱市值</div>
+        <div class="money" id="money">$0</div>
+        <div class="rname" style="color:${q.accent}">${tier.name}</div>
+        <div class="motto">评级 ${tier.grade} · 六项均值</div>
+        <div class="rquote">${tier.comment}</div>
+      </div>
+
+      <div class="block anim" style="animation-delay:.06s">
+        <h3>六项能力 · 市值走势</h3>
+        ${buildChart(rows, q.accent)}
+        <p style="margin-top:10px;font-size:12.5px;color:var(--ink3);line-height:1.8">
+          横轴是六项能力，纵轴是单项市值。你的最高点在「${best.dim}」，最低点在「${worst.dim}」。
+        </p>
+        <div class="scorefacts"><span>波动结构<br><b>${stability}</b></span><span>峰谷差<br><b>$${gap.toLocaleString('en-US')}</b></span></div>
+      </div>
+
+      <div class="block anim" style="animation-delay:.09s">
+        <h3>两条关键结论 · 来自你的原答案</h3>
+        <div class="evidence"><span class="etag">最高项 · ${best.dim}</span><span class="echoice">“${q.questions[bi].opts[boi][0]}”</span><span class="eread">${MARKET_READS[bi][boi]}。这一项拉高了你的综合市值。</span></div>
+        <div class="evidence"><span class="etag">最低项 · ${worst.dim}</span><span class="echoice">“${q.questions[wi].opts[woi][0]}”</span><span class="eread">${MARKET_READS[wi][woi]}。它不是缺陷标签，只是本次估值里的主要折价项。</span></div>
+      </div>
+
+      <div class="block anim" style="animation-delay:.1s">
+        <h3>你的持仓特征</h3>
+        <div class="tags">${tags}</div>
+        <p style="margin-top:14px;font-size:13px;color:var(--ink3)">按这个价，行情里大概能换到：${tier.compare}</p>
+      </div>
+
+      <div class="block anim" style="animation-delay:.14s">
+        <h3>风险提示</h3>
+        <div class="tip"><span class="ic">⚠️</span><p>${tier.risk}</p></div>
+      </div>
+
+      <div class="block anim" style="animation-delay:.18s">
+        <h3>免责声明</h3>
+        <p>这条估值纯属玩笑。人的价值没法用钱标价，也不该拿一份清单去衡量——它只是让你笑一下，然后该干嘛干嘛。</p>
+      </div>
+
+      ${resultActions()}
+    </div>`;
+
+  saveResult(`$${mean.toLocaleString('en-US')} · ${tier.name}`, '💵');
+  if(!state.shared) prepareResultShare();
+  animateMoney(mean);
+}
+
+function animateMoney(target){
+  const el = document.getElementById('money');
+  if(!el) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.textContent = '$' + target.toLocaleString('en-US');
+    return;
+  }
+  const dur = 950, start = performance.now();
+  function step(now){
+    const p = Math.min(1,(now-start)/dur);
+    const e = 1 - Math.pow(1-p,3);
+    const v = Math.round(target*e/10)*10;
+    el.textContent = '$' + v.toLocaleString('en-US');
+    if(p<1) requestAnimationFrame(step);
+    else el.textContent = '$' + target.toLocaleString('en-US');
+  }
+  requestAnimationFrame(step);
+}
+
+/* ===== 路由 ===== */
+function render(){
+  if(state.view==='home') renderHome();
+  else if(state.view==='quiz') renderQuiz();
+  else renderResult();
+}
+
+/* ===== 交互 ===== */
+view.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  const act = btn.dataset.act;
+
+  if(act==='history'){ openHistory(); return; }
+  if(act==='about'){ openAbout(); return; }
+
+  if(act==='open'){
+    const q = QUIZZES.find(x=>x.id===btn.dataset.id);
+    state.quiz = q; state.idx = 0; state.answers = []; state.choices = []; state.saved = false; state.shared=false; state.resultId=null; state.shareUrl=''; state.publishPromise=null; state.view='quiz';
+    render(); window.scrollTo(0,0);
+    return;
+  }
+
+  if(act==='pick'){
+    const i = Number(btn.dataset.i);
+    const key = state.quiz.questions[state.idx].opts[i][1];
+    btn.classList.add('sel');
+    btn.parentElement.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');
+    setTimeout(()=>{
+      state.answers.push(key);
+      state.choices.push(i);
+      if(state.idx < state.quiz.questions.length-1){
+        state.idx++;
+        render(); window.scrollTo(0,0);
+      }else{
+        state.view='result';
+        render(); window.scrollTo(0,0);
+      }
+    }, 190);
+    return;
+  }
+
+  if(act==='back'){
+    if(state.idx>0){ state.idx--; state.answers.pop(); state.choices.pop(); render(); }
+    else { state.view='home'; state.quiz=null; render(); window.scrollTo(0,0); }
+    return;
+  }
+
+  if(act==='again'){
+    state.idx=0; state.answers=[]; state.choices=[]; state.saved=false; state.shared=false; state.resultId=null; state.shareUrl=''; state.publishPromise=null; state.view='quiz';
+    render(); window.scrollTo(0,0);
+    return;
+  }
+
+  if(act==='home'){
+    state.view='home'; state.quiz=null; render(); window.scrollTo(0,0);
+    return;
+  }
+
+  if(act==='share'){
+    let txt;
+    if(state.quiz.kind==='score'){
+      const {tier, mean, rows} = scoreOf();
+      const best = rows.reduce((a,b)=> a.value>=b.value ? a : b);
+      txt = `我在「有点准」测出的恋爱市值是 $${mean.toLocaleString('en-US')}（${tier.grade} ${tier.name}），最强项是「${best.dim}」。`;
+    }else{
+      const {top, second, scores} = tally();
+      const t = state.quiz.types[top];
+      const label = scores[top]===scores[second] ? `${t.name} × ${state.quiz.types[second].name}` : t.name;
+      txt = `我在「有点准」测出：${label}。我的行为逻辑是“${DEEP_READS[state.quiz.id][top].way}”。`;
+    }
+    if(navigator.share){
+      navigator.share({title:'有点准',text:txt,url:location.href}).catch(()=>{});
+    }else{
+      const done = ()=>toast('结果已复制，去发给朋友');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+      }else{
+        fallbackCopy(txt,done);
+      }
+    }
+  }
+});
+
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); cb(); }catch(err){ toast('复制失败，你可以手动截图'); }
+  document.body.removeChild(ta);
+}
+
+/* ===== 访问口令：由服务端验证并签发会话 ===== */
+let appStarted = false;
+let failedTries = 0;
+let retryAfter = 0;
+
+function enterApp(){
+  document.getElementById('lock').hidden = true;
+  document.getElementById('app').hidden = false;
+  if(!appStarted){ appStarted = true; render(); }
+}
+
+async function initAuth(){
+  if(await initSharedResult()) return;
+  let unlocked = false;
+  let token = '';
+  try{
+    token = sessionStorage.getItem('ACCESS_TOKEN') || '';
+    if(token){
+      try{ await apiRequest('/api/auth/check'); unlocked = true; }
+      catch(e){ sessionStorage.removeItem('ACCESS_TOKEN'); }
+    }
+  }catch(e){}
+  if(unlocked){ enterApp(); return; }
+
+  const input = document.getElementById('passInput');
+  const error = document.getElementById('passError');
+  const button = document.getElementById('unlockBtn');
+  const card = document.getElementById('lockcard');
+
+  document.getElementById('passToggle').addEventListener('click', ()=>{
+    const show = input.type==='password';
+    input.type = show?'text':'password';
+    document.getElementById('passToggle').textContent = show?'隐藏':'显示';
+    input.focus();
+  });
+
+  input.addEventListener('input', ()=>{ error.textContent=''; });
+  document.getElementById('unlockForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(Date.now()<retryAfter){ error.textContent='尝试次数较多，请稍等片刻再试。'; return; }
+    if(!input.value){ error.textContent='请先输入访问密码。'; return; }
+    button.disabled=true; button.textContent='正在验证…';
+    try{
+      const data = await apiRequest('/api/unlock',{method:'POST',body:{password:input.value}});
+      sessionStorage.setItem('ACCESS_TOKEN',data.token);
+      enterApp();
+    }catch(err){
+      if(err.status===401){
+        error.textContent=err.message||'密码不对，请检查大小写后再试。';
+      }else{
+        error.textContent='暂时无法连接服务器，请检查网络后重试。';
+      }
+      if(document.getElementById('app').hidden){
+        input.select(); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      }
+    }finally{
+      button.disabled=false; button.textContent='进入有点准 →';
+    }
+  });
+}
+
+</script>
+<script>
+/* ===== 分享链接、结果保存与好评礼 ===== */
+const API_BASE='https://uukhkvbcfjpspatabsbx.functions.supabase.co';
+function baseAppUrl(){ return location.origin + location.pathname.replace(/index\.html$/,'').replace(/\/r\/[A-Za-z0-9_-]+$/,''); }
+function escapeHtml(v){ return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function apiRequest(url, options={}){
+  const headers = {...(options.headers||{})};
+  let token=''; try{token=sessionStorage.getItem('ACCESS_TOKEN')||'';}catch(e){}
+  if(token) headers.Authorization='Bearer '+token;
+  if(options.body){ headers['Content-Type']='application/json'; options.body=JSON.stringify(options.body); }
+  const response = await fetch(API_BASE+url,{...options,headers});
+  const type=response.headers.get('content-type')||'';
+  if(!type.includes('application/json')){ const e=new Error('静态模式');e.status=response.status;e.static=true;throw e; }
+  const data=await response.json();
+  if(!response.ok || data.ok===false){ const e=new Error(data.message||'请求失败');e.status=response.status;throw e; }
+  return data;
+}
+function currentLabel(){
+  const q=state.quiz;
+  if(q.kind==='score'){ const {mean,tier}=scoreOf();return `$${mean.toLocaleString('en-US')} · ${tier.name}`; }
+  const {top,second,scores}=tally();
+  return scores[top]===scores[second] ? `${q.types[top].name} × ${q.types[second].name}` : q.types[top].name;
+}
+function fallbackResultLink(){
+  const raw=JSON.stringify({quizId:state.quiz.id,answers:state.answers,choices:state.choices,resultLabel:currentLabel()});
+  const bytes=new TextEncoder().encode(raw);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return baseAppUrl()+'#r='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function prepareResultShare(){
+  if(state.shared) return Promise.resolve(state.shareUrl||location.href);
+  if(state.shareUrl) return Promise.resolve(state.shareUrl);
+  if(state.publishPromise) return state.publishPromise;
+  state.publishPromise=(async()=>{
+    try{
+      const data=await apiRequest('/api/results',{method:'POST',body:{quizId:state.quiz.id,answers:state.answers,choices:state.choices,resultLabel:currentLabel()}});
+      state.resultId=data.id;state.shareUrl=baseAppUrl()+'#result='+data.id;
+    }catch(e){ state.shareUrl=fallbackResultLink(); }
+    const el=document.getElementById('linkStatus');
+    if(el) el.textContent=state.resultId?'结果链接已生成，好友打开可直接查看':'结果链接已生成，无需登录即可查看';
+    return state.shareUrl;
+  })();
+  return state.publishPromise;
+}
+async function initSharedResult(){
+  const match=location.pathname.match(/\/r\/([A-Za-z0-9_-]+)$/);
+  const hashMatch=location.hash.match(/^#result=([A-Za-z0-9_-]+)$/);
+  try{
+    let data=null;
+    if(match||hashMatch){ data=(await apiRequest('/api/results/'+(match?match[1]:hashMatch[1]))).result; }
+    else if(location.hash.startsWith('#r=')){
+      const encoded=location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/');
+      const bin=atob(encoded);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+      data=JSON.parse(new TextDecoder().decode(bytes));
+    }
+    if(!data) return false;
+    const q=QUIZZES.find(x=>x.id===data.quizId);
+    if(!q || !Array.isArray(data.answers) || data.answers.length!==6) return false;
+    state.quiz=q;state.answers=data.answers;state.choices=Array.isArray(data.choices)?data.choices:[];
+    state.shared=true;state.shareUrl=location.href;state.view='result';state.saved=true;
+    enterApp();return true;
+  }catch(e){ return false; }
+}
+async function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); }
+  else await new Promise(resolve=>fallbackCopy(text,resolve));
+}
+async function shareCurrentResult(){
+  const url=await prepareResultShare();
+  const text=`我在「有点准」测出：${currentLabel()}。看看你的结果是什么。`;
+  if(navigator.share){ try{await navigator.share({title:'有点准',text,url});}catch(e){} }
+  else{ await copyText(url);toast('结果链接已复制，可以发给朋友了'); }
+}
+function goHome(){
+  if(state.shared){ location.href=baseAppUrl();return; }
+  state.view='home';state.quiz=null;state.shared=false;render();window.scrollTo(0,0);
+}
+function retakeQuiz(){
+  if(state.shared){ location.href=baseAppUrl();return; }
+  state.idx=0;state.answers=[];state.choices=[];state.saved=false;state.resultId=null;state.shareUrl='';state.publishPromise=null;state.view='quiz';
+  render();window.scrollTo(0,0);
+}
+
+let selectedRating=0;
+function openRating(){
+  selectedRating=0;
+  sheet.innerHTML=`<div class="sheetback" data-sheet="close"><section class="sheet" role="dialog" aria-modal="true" aria-label="评价测评">
+    <div class="sheethead"><b>这次的分析，准吗？</b><button class="iconbtn" data-sheet="close" aria-label="关闭">×</button></div>
+    <p style="text-align:center">给出 4 或 5 星，解锁你的隐藏人格签。</p>
+    <div class="stars">${[1,2,3,4,5].map(n=>`<button class="star" data-rating="${n}" aria-label="${n} 星">★</button>`).join('')}</div>
+    <textarea class="ratingtext" id="ratingFeedback" placeholder="哪一句最像你？也可以说说哪里不准（选填）"></textarea>
+    <button class="btn primary" style="width:100%;margin-top:12px" data-submit-rating>提交评价</button>
+  </section></div>`;
+}
+async function submitRating(){
+  if(!selectedRating){toast('先选几颗星再提交');return;}
+  await prepareResultShare();
+  let unlocked=selectedRating>=4;
+  let reward={rewardTitle:'隐藏人格签已解锁',rewardText:'谢谢你的认真评价。这张隐藏签，送给愿意停下来观察自己的你。'};
+  let savedRemotely=false;
+  if(state.resultId){
+    try{const data=await apiRequest(`/api/results/${state.resultId}/rating`,{method:'POST',body:{rating:selectedRating,feedback:document.getElementById('ratingFeedback').value}});unlocked=data.unlocked;if(data.reward)reward=data.reward;savedRemotely=true;}catch(e){}
+  }
+  if(!savedRemotely){
+    try{const key='LOCAL_RATINGS',list=JSON.parse(localStorage.getItem(key)||'[]');list.unshift({quizId:state.quiz.id,rating:selectedRating,feedback:document.getElementById('ratingFeedback').value.trim(),createdAt:Date.now()});localStorage.setItem(key,JSON.stringify(list.slice(0,50)));}catch(e){}
+  }
+  if(unlocked){
+    let personal='';
+    if(state.quiz.kind==='score') personal=scoreOf().tier.risk;
+    else personal=state.quiz.types[tally().top].tip;
+    sheet.innerHTML=`<div class="sheetback" data-sheet="close"><section class="sheet"><div class="sheethead"><b>礼物已解锁</b><button class="iconbtn" data-sheet="close">×</button></div><div class="rewardcard"><div class="gifticon">🎁</div><h4>${escapeHtml(reward.rewardTitle)}</h4><p>${escapeHtml(reward.rewardText)}</p><div class="block" style="text-align:left;margin-top:18px"><h3>你的隐藏人格签</h3><p>${escapeHtml(personal)}</p></div></div></section></div>`;
+  }else{
+    sheet.innerHTML=`<div class="sheetback" data-sheet="close"><section class="sheet"><div class="sheethead"><b>感谢你的真实反馈</b><button class="iconbtn" data-sheet="close">×</button></div><p>${savedRemotely?'已收到':'已在本机记录'} ${selectedRating} 星评价。比起一味说准，我们更希望知道哪里不像你。</p><button class="btn primary" style="width:100%;margin-top:16px" data-sheet="close">知道了</button></section></div>`;
+  }
+}
+
+view.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-feature]');if(!btn)return;
+  const action=btn.dataset.feature;
+  if(action==='go-home')goHome();
+  else if(action==='retake')retakeQuiz();
+  else if(action==='copy-link'){const url=await prepareResultShare();await copyText(url);toast('结果链接已复制');}
+  else if(action==='share-result')shareCurrentResult();
+  else if(action==='poster')openPoster(btn);
+  else if(action==='rate')openRating();
+});
+sheet.addEventListener('click',e=>{
+  const star=e.target.closest('[data-rating]');
+  if(star){selectedRating=Number(star.dataset.rating);sheet.querySelectorAll('.star').forEach(x=>x.classList.toggle('on',Number(x.dataset.rating)<=selectedRating));return;}
+  if(e.target.closest('[data-submit-rating]')){submitRating();}
+});
+</script>
+<script>
+/* ===== 1080px 手机结果长图：原生 Canvas，无第三方依赖 ===== */
+function posterEvidence(q,top,second){
+  const all=selectedChoices(q),primary=all.filter(x=>x.key===top),secondary=all.filter(x=>x.key===second),rest=all.filter(x=>x.key!==top&&x.key!==second);
+  let picks=primary.length>1?[primary[0],primary[1],secondary[0]||rest[0]]:[primary[0],secondary[0],rest[0]||secondary[1]];
+  const used=new Set();picks=picks.filter(x=>x&&!used.has(x.qi)&&used.add(x.qi));
+  for(const x of all){if(picks.length>=3)break;if(!used.has(x.qi)){used.add(x.qi);picks.push(x);}}
+  return picks.map((x,i)=>({label:(x.key===top?(i===0?'关键一票':'再次印证'):'反差线索')+` · ${x.lens}`,text:x.text,read:x.read}));
+}
+function posterModel(){
+  const q=state.quiz;
+  if(q.kind==='score'){
+    const {rows,mean,tier}=scoreOf(),best=rows.reduce((a,b)=>a.value>=b.value?a:b),worst=rows.reduce((a,b)=>a.value<=b.value?a:b);
+    const bi=rows.indexOf(best),wi=rows.indexOf(worst),boi=state.choices[bi]||0,woi=state.choices[wi]||0,gap=best.value-worst.value;
+    return {quiz:q,accent:q.accent,soft:q.soft,name:'$'+mean.toLocaleString('en-US'),sub:tier.grade+' · '+tier.name,meta:'六项能力综合均值',quote:tier.comment,desc:`你的最高项是「${best.dim}」，最低项是「${worst.dim}」。综合市值由六项平均得出，不是给一个人的价值标价。`,logic:[['波动结构',gap<4000?'走势平稳':gap<8000?'温和波动':'高波动'],['峰谷差','$'+gap.toLocaleString('en-US')]],evidence:[{label:'最高项 · '+best.dim,text:q.questions[bi].opts[boi][0],read:MARKET_READS[bi][boi]},{label:'最低项 · '+worst.dim,text:q.questions[wi].opts[woi][0],read:MARKET_READS[wi][woi]}]};
+  }
+  const {top,second,pct,scores}=tally(),t=q.types[top],deep=DEEP_READS[q.id][top];
+  const tied=scores[top]===scores[second],name=tied?`${t.name} × ${q.types[second].name}`:t.name;
+  return {quiz:q,accent:q.accent,soft:q.soft,name,sub:q.title,meta:tied?`双主导 · 各 ${scores[top]} / 6 票`:`主导倾向 ${pct}% · ${scores[top]} / 6 票`,quote:t.quote,desc:t.desc,logic:[['表层策略',deep.way],['底层需求',deep.need]],evidence:posterEvidence(q,top,second)};
+}
+function roundedPath(ctx,x,y,w,h,r){
+  const radius=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+w,y,x+w,y+h,radius);ctx.arcTo(x+w,y+h,x,y+h,radius);ctx.arcTo(x,y+h,x,y,radius);ctx.arcTo(x,y,x+w,y,radius);ctx.closePath();
+}
+function wrapLines(ctx,text,maxWidth){
+  const lines=[];let line='';
+  for(const char of Array.from(String(text))){const next=line+char;if(line&&ctx.measureText(next).width>maxWidth){lines.push(line);line=char;}else line=next;}
+  if(line)lines.push(line);return lines;
+}
+function posterText(ctx,text,x,y,maxWidth,lineHeight,draw,align='left'){
+  const lines=wrapLines(ctx,text,maxWidth);
+  if(draw)lines.forEach((line,i)=>{ctx.textAlign=align;ctx.fillText(line,x,y+i*lineHeight);});
+  return y+lines.length*lineHeight;
+}
+function drawPoster(ctx,model,draw){
+  const W=1080,pad=66,content=W-pad*2;let y=58;
+  ctx.textBaseline='top';ctx.textAlign='left';
+  if(draw){ctx.fillStyle='#F5F1E8';ctx.fillRect(0,0,W,ctx.canvas.height);ctx.fillStyle='#20201D';roundedPath(ctx,pad,y,54,54,15);ctx.fill();}
+  if(draw){ctx.fillStyle='#FFFEFA';ctx.font='900 29px "Noto Serif SC",serif';ctx.textAlign='center';ctx.fillText('准',pad+27,y+8);ctx.textAlign='left';ctx.fillStyle='#20201D';ctx.font='900 32px "Noto Serif SC",serif';ctx.fillText('有点准',pad+70,y+6);ctx.fillStyle='#979386';ctx.font='18px "Noto Sans SC",sans-serif';ctx.textAlign='right';ctx.fillText('自我观察系列',W-pad,y+14);ctx.textAlign='left';}
+  y+=112;
+  const heroH=326;
+  if(draw){ctx.fillStyle=model.soft;roundedPath(ctx,pad,y,content,heroH,34);ctx.fill();ctx.fillStyle='#8C8478';ctx.font='18px "Noto Sans SC",sans-serif';ctx.textAlign='center';ctx.fillText(model.sub,W/2,y+35);}
+  ctx.font=`900 ${model.name.length>12?48:66}px "Noto Serif SC",serif`;
+  if(draw){ctx.fillStyle=model.accent;ctx.textAlign='center';ctx.fillText(model.name,W/2,y+79);}
+  ctx.font='25px "Noto Sans SC",sans-serif';
+  if(draw){ctx.fillStyle='#626159';ctx.textAlign='center';ctx.fillText(model.meta,W/2,y+169);}
+  ctx.font='26px "Noto Serif SC",serif';
+  const quoteLines=wrapLines(ctx,model.quote,content-100);
+  if(draw){ctx.fillStyle='#4B4A44';quoteLines.slice(0,2).forEach((line,i)=>ctx.fillText(line,W/2,y+215+i*40));}
+  ctx.textAlign='left';y+=heroH+28;
+  const logicH=222;
+  if(draw){ctx.fillStyle='#FFFEFA';roundedPath(ctx,pad,y,content,logicH,26);ctx.fill();ctx.fillStyle='#979386';ctx.font='600 18px "Noto Sans SC",sans-serif';ctx.fillText('你的行为逻辑',pad+28,y+24);}
+  model.logic.forEach((item,i)=>{
+    const x=pad+28+i*((content-56)/2),cw=(content-56)/2-12;
+    if(draw){ctx.fillStyle='#F5F3ED';roundedPath(ctx,x,y+64,cw,126,18);ctx.fill();ctx.fillStyle='#979386';ctx.font='18px "Noto Sans SC",sans-serif';ctx.fillText(item[0],x+18,y+82);ctx.fillStyle='#20201D';ctx.font='600 24px "Noto Sans SC",sans-serif';}
+    posterText(ctx,item[1],x+18,y+115,cw-36,34,draw);
+  });
+  y+=logicH+28;
+  const itemHeights=model.evidence.map(item=>{ctx.font='700 24px "Noto Serif SC",serif';const qn=wrapLines(ctx,'“'+item.text+'”',content-56).length;ctx.font='21px "Noto Sans SC",sans-serif';const rn=wrapLines(ctx,item.read+'。',content-56).length;return 58+qn*34+rn*31;});
+  const evH=70+itemHeights.reduce((a,b)=>a+b,0)+18;
+  if(draw){ctx.fillStyle='#FFFEFA';roundedPath(ctx,pad,y,content,evH,26);ctx.fill();ctx.fillStyle='#979386';ctx.font='600 18px "Noto Sans SC",sans-serif';ctx.fillText('这次结果，来自这些真实选择',pad+28,y+24);}
+  let evidenceY=y+70;
+  model.evidence.forEach((item,i)=>{
+    const ey=evidenceY;
+    if(draw){ctx.fillStyle=model.accent;ctx.font='600 18px "Noto Sans SC",sans-serif';ctx.fillText(item.label,pad+28,ey);ctx.fillStyle='#20201D';ctx.font='700 24px "Noto Serif SC",serif';}
+    const after=posterText(ctx,'“'+item.text+'”',pad+28,ey+30,content-56,34,draw);
+    if(draw){ctx.fillStyle='#626159';ctx.font='21px "Noto Sans SC",sans-serif';}
+    posterText(ctx,item.read+'。',pad+28,after+4,content-56,31,draw);
+    evidenceY+=itemHeights[i];
+  });
+  y+=evH+28;
+  ctx.font='25px "Noto Sans SC",sans-serif';const descLines=wrapLines(ctx,model.desc,content-56);const descH=96+descLines.length*42;
+  if(draw){ctx.fillStyle='#FFFEFA';roundedPath(ctx,pad,y,content,descH,26);ctx.fill();ctx.fillStyle='#979386';ctx.font='600 18px "Noto Sans SC",sans-serif';ctx.fillText('性格侧写',pad+28,y+24);ctx.fillStyle='#626159';ctx.font='25px "Noto Sans SC",sans-serif';}
+  posterText(ctx,model.desc,pad+28,y+62,content-56,42,draw);
+  y+=descH+34;
+  if(draw){ctx.fillStyle='#979386';ctx.font='19px "Noto Sans SC",sans-serif';ctx.textAlign='center';ctx.fillText('结果仅供娱乐，不作专业心理或经济判断',W/2,y);ctx.fillStyle='#626159';ctx.font='20px "Noto Sans SC",sans-serif';}
+  y=posterText(ctx,state.shareUrl||'打开「有点准」，测测你的结果',W/2,y+38,content,30,draw,'center');
+  if(draw){ctx.fillStyle=model.accent;ctx.font='600 20px "Noto Sans SC",sans-serif';ctx.fillText('有点准 · 认真回答，随便相信',W/2,y+24);}
+  ctx.textAlign='left';return y+86;
+}
+let currentPosterBlob=null,currentPosterUrl='';
+async function openPoster(btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent='正在生成长图…';
+  try{
+    await prepareResultShare();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const model=posterModel(),canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1000;
+    let ctx=canvas.getContext('2d');const height=Math.ceil(drawPoster(ctx,model,false));canvas.height=height;ctx=canvas.getContext('2d');drawPoster(ctx,model,true);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob)throw new Error('empty');
+    currentPosterBlob=blob;if(currentPosterUrl)URL.revokeObjectURL(currentPosterUrl);currentPosterUrl=URL.createObjectURL(blob);
+    sheet.innerHTML=`<div class="sheetback posterback" data-poster="close"><section class="posterbox"><img src="${currentPosterUrl}" alt="测评结果长图"><div class="posterhelp">安卓可下载或系统分享保存；iPhone 可长按图片选择「存储到照片」。</div><div class="posterbuttons"><button class="btn" data-poster="close">关闭</button><button class="btn primary" data-poster="save">保存 / 分享图片</button></div></section></div>`;
+  }catch(e){toast('长图生成失败，请换新版浏览器重试');}
+  finally{btn.disabled=false;btn.textContent=old;}
+}
+async function savePosterToPhone(){
+  if(!currentPosterBlob)return;
+  const file=new File([currentPosterBlob],`有点准-${state.quiz.title}.png`,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'我的有点准结果'});toast('可在系统分享菜单中选择「存储图像」');}
+    catch(e){if(e.name!=='AbortError')toast('未调起系统分享，请长按图片保存');}
+  }else{
+    const a=document.createElement('a');a.href=currentPosterUrl;a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast('图片已下载；iPhone 也可长按图片保存');
+  }
+}
+sheet.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-poster]');if(!btn)return;
+  if(btn.dataset.poster==='save')savePosterToPhone();else closeSheet();
+});
+initAuth();
+</script>
+</body>
+</html>
