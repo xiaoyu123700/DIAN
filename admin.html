@@ -49,7 +49,14 @@
   </section>
   <section class="hidden" id="tab-settings">
     <form class="panel" id="settingsForm"><h2>页面设置</h2><p class="muted">访问密码修改后，新进入页面的用户使用新密码；已验证的会话在过期前仍有效。</p>
-      <div class="form-grid"><label class="field wide">新访问密码（留空则不修改）<input id="accessPassword" type="text" minlength="4" maxlength="64" autocomplete="new-password" placeholder="4 至 64 位"></label>
+      <div class="form-grid"><label class="field wide">新访问密码（留空则不修改）<input id="accessPassword" type="text" minlength="4" maxlength="64" autocomplete="new-password" placeholder="4 至 64 位，也可用下方随机生成"></label>
+      <div class="field wide"><span>随机访问密码</span>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px"><button class="btn" id="genAccessBtn" type="button">随机生成并启用</button><span class="muted" style="font-size:13px">生成即生效，旧密码同时失效</span></div>
+        <div id="genResult" class="hidden" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff6ee;border:1px solid #f0d9c8">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:13px">新访问密码</span><b id="genPassword" style="font-size:18px;letter-spacing:1.5px"></b><button class="btn small" id="copyGenBtn" type="button">复制</button></div>
+          <div style="font-size:12.5px;margin-top:8px;color:#8a6a55">请现在复制保存。离开本页后将无法再查看这条密码，只能重新生成。</div>
+        </div>
+      </div>
       <label class="field wide">好评礼标题<input id="rewardTitle" maxlength="80" required></label><label class="field wide">好评礼说明<textarea id="rewardText" maxlength="500" required></textarea></label></div>
       <div class="form-actions"><button class="btn primary" type="submit">保存设置</button><span class="notice" id="settingsNotice"></span></div>
     </form>
@@ -82,6 +89,25 @@ $('filterBtn').addEventListener('click',loadResults);
 $('quizFilter').addEventListener('change',loadResults);
 $('settingsForm').addEventListener('submit',async e=>{e.preventDefault();$('settingsNotice').textContent='';try{const body={rewardTitle:$('rewardTitle').value,rewardText:$('rewardText').value};if($('accessPassword').value)body.accessPassword=$('accessPassword').value;const data=await api('/api/admin/settings',{method:'PUT',body});$('accessPassword').value='';$('settingsNotice').textContent=data.message;toast('设置已保存')}catch(err){$('settingsNotice').textContent=err.message}});
 $('accountForm').addEventListener('submit',async e=>{e.preventDefault();$('accountNotice').textContent='';try{const data=await api('/api/admin/account',{method:'PUT',body:{currentPassword:$('currentPassword').value,newPassword:$('newPassword').value}});toast(data.message);setTimeout(logout,800)}catch(err){$('accountNotice').textContent=err.message}});
+const PW_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+function randomPassword(){const bytes=new Uint8Array(12);crypto.getRandomValues(bytes);const raw=Array.from(bytes,b=>PW_CHARS[b%PW_CHARS.length]).join('');return raw.slice(0,4)+'-'+raw.slice(4,8)+'-'+raw.slice(8,12)}
+$('genAccessBtn').addEventListener('click',async()=>{
+  if(!confirm('将随机生成一个新的访问密码并立即启用，旧密码会马上失效。确定继续吗？'))return;
+  const btn=$('genAccessBtn');btn.disabled=true;$('settingsNotice').textContent='';
+  try{
+    if(!$('rewardTitle').value.trim()||!$('rewardText').value.trim())await loadSettings();
+    const pwd=randomPassword();
+    const data=await api('/api/admin/settings',{method:'PUT',body:{accessPassword:pwd,rewardTitle:$('rewardTitle').value,rewardText:$('rewardText').value}});
+    $('accessPassword').value='';$('genPassword').textContent=pwd;$('genResult').classList.remove('hidden');
+    $('settingsNotice').textContent=data.message||'新访问密码已生效';toast('新访问密码已生效')
+  }catch(err){$('settingsNotice').textContent=err.message}
+  finally{btn.disabled=false}
+});
+$('copyGenBtn').addEventListener('click',async()=>{
+  const text=$('genPassword').textContent;
+  try{await navigator.clipboard.writeText(text);toast('已复制')}
+  catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('已复制')}
+});
 $('resultRows').addEventListener('click',async e=>{const detail=e.target.closest('[data-detail]');const del=e.target.closest('[data-delete]');if(detail){const item=results.find(x=>x.id===detail.dataset.detail);if(!item)return;$('detailContent').innerHTML=`<dl class="detail"><dt>结果</dt><dd>${escapeHtml(item.resultLabel)}</dd><dt>测评</dt><dd>${escapeHtml(quizNames[item.quizId]||item.quizId)}</dd><dt>提交时间</dt><dd>${escapeHtml(new Date(item.createdAt).toLocaleString('zh-CN',{hour12:false}))}</dd><dt>评分</dt><dd>${item.rating?escapeHtml(item.rating)+' 星':'未评价'}</dd><dt>反馈</dt><dd>${escapeHtml(item.feedback||'无')}</dd></dl><div class="answers">答案：${escapeHtml(JSON.stringify(item.answers))}\n选项序号：${escapeHtml(JSON.stringify(item.choices))}\n结果 ID：${escapeHtml(item.id)}</div>`;$('detailBack').classList.remove('hidden')}if(del){if(!confirm('确定删除这条结果及对应评价吗？此操作不可恢复。'))return;try{await api('/api/admin/results/'+del.dataset.delete,{method:'DELETE'});toast('已删除');loadResults();loadOverview()}catch(err){toast(err.message)}}});
 $('detailClose').addEventListener('click',()=>$('detailBack').classList.add('hidden'));$('detailBack').addEventListener('click',e=>{if(e.target===$('detailBack'))$('detailBack').classList.add('hidden')});
 $('exportBtn').addEventListener('click',async()=>{try{const response=await fetch(API_BASE+'/api/admin/export.csv',{headers:{Authorization:'Bearer '+token}});if(!response.ok)throw new Error('导出失败');const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='有点准-测评结果.csv';a.click();URL.revokeObjectURL(url)}catch(e){toast(e.message)}});
