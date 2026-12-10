@@ -66,6 +66,25 @@ async function settings() {
   const rows = await db('/ydz_settings?id=eq.true&select=*');
   return rows[0];
 }
+type AccessCode = { id: string; code: string; note: string; max: number; uses: number; off: boolean; at: string; last: string | null };
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function codeList(config: any): AccessCode[] {
+  const list = config?.access_password?.codes;
+  return Array.isArray(list) ? list : [];
+}
+function normCode(value: unknown) {
+  return String(value ?? '').trim().toUpperCase().replace(/\s+/g, '');
+}
+function newCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
+  const raw = Array.from(bytes, b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
+  return `${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}`;
+}
+async function saveCodes(config: any, codes: AccessCode[]) {
+  const merged = { ...config.access_password, codes };
+  await db('/ydz_settings?id=eq.true', { method: 'PATCH', body: JSON.stringify({ access_password: merged, updated_at: new Date().toISOString() }) });
+  return merged;
+}
 async function issueSession(type: 'user' | 'admin') {
   const token = crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', '');
   const expires = new Date(Date.now() + (type === 'admin' ? 2 : 24) * 60 * 60 * 1000).toISOString();
@@ -117,7 +136,18 @@ Deno.serve(async req => {
       if (limited(req, 'unlock')) return fail(429, '尝试次数较多，请稍后再试');
       const input = await body(req);
       const config = await settings();
-      if (!await verifyPassword(input.password, config.access_password)) return fail(401, '密码不对，请检查大小写后再试');
+      const codes = codeList(config);
+      const typed = normCode(input.password);
+      const hit = typed ? codes.find(item => normCode(item.code) === typed) : undefined;
+      if (hit) {
+        if (hit.off) return fail(403, '这个登录码已被停用，请联系卖家');
+        if (hit.uses >= hit.max) return fail(403, '这个登录码的使用次数已用完，请联系卖家');
+        hit.uses += 1;
+        hit.last = new Date().toISOString();
+        await saveCodes(config, codes);
+        return ok({ token: await issueSession('user'), remaining: Math.max(0, hit.max - hit.uses) });
+      }
+      if (!await verifyPassword(input.password, config.access_password)) return fail(401, '登录码或密码不正确，请检查后重试');
       return ok({ token: await issueSession('user') });
     }
     if (req.method === 'GET' && route === '/api/auth/check') {
@@ -186,11 +216,73 @@ Deno.serve(async req => {
         if (input.accessPassword !== undefined && (typeof input.accessPassword !== 'string' || input.accessPassword.length < 4 || input.accessPassword.length > 64)) return fail(400, '访问密码须为 4 至 64 位');
         if (typeof input.rewardTitle !== 'string' || !input.rewardTitle.trim() || input.rewardTitle.length > 80) return fail(400, '礼物标题须为 1 至 80 字');
         if (typeof input.rewardText !== 'string' || !input.rewardText.trim() || input.rewardText.length > 500) return fail(400, '礼物说明须为 1 至 500 字');
+        const current = await settings();
         const patch: Record<string, unknown> = { reward_title: input.rewardTitle.trim(), reward_text: input.rewardText.trim(), updated_at: new Date().toISOString() };
-        if (input.accessPassword) patch.access_password = await makePassword(input.accessPassword);
+        if (input.accessPassword) patch.access_password = { ...(await makePassword(input.accessPassword)), codes: codeList(current) };
         await db('/ydz_settings?id=eq.true', { method: 'PATCH', body: JSON.stringify(patch) });
         const config = await settings();
         return ok({ settings: { adminUsername: config.admin_username, rewardTitle: config.reward_title, rewardText: config.reward_text }, message: '设置已保存' });
+      }
+      if (req.method === 'GET' && route === '/api/admin/codes') {
+        const config = await settings();
+        const codes = codeList(config);
+        return ok({
+          codes,
+          stats: {
+            total: codes.length,
+            available: codes.filter(item => !item.off && item.uses < item.max).length,
+            used: codes.filter(item => item.uses > 0).length,
+            disabled: codes.filter(item => item.off).length
+          }
+        });
+      }
+      if (req.method === 'POST' && route === '/api/admin/codes') {
+        const input = await body(req);
+        const count = Math.min(200, Math.max(1, Math.floor(Number(input.count) || 1)));
+        const max = Math.min(1000, Math.max(1, Math.floor(Number(input.maxUses) || 1)));
+        const note = typeof input.note === 'string' ? input.note.trim().slice(0, 60) : '';
+        const config = await settings();
+        const codes = codeList(config);
+        const taken = new Set(codes.map(item => normCode(item.code)));
+        const created: AccessCode[] = [];
+        let guard = 0;
+        while (created.length < count && guard < count * 30) {
+          guard += 1;
+          const code = newCode();
+          if (taken.has(code)) continue;
+          taken.add(code);
+          created.push({ id: crypto.randomUUID().replaceAll('-', '').slice(0, 12), code, note, max, uses: 0, off: false, at: new Date().toISOString(), last: null });
+        }
+        await saveCodes(config, [...created, ...codes]);
+        return ok({ created });
+      }
+      if (req.method === 'GET' && route === '/api/admin/codes/export.csv') {
+        const config = await settings();
+        const codes = codeList(config);
+        const header = ['登录码', '备注', '已用次数', '可用上限', '状态', '创建时间', '最后使用'];
+        const rows = codes.map(item => [item.code, item.note, item.uses, item.max, item.off ? '已停用' : item.uses >= item.max ? '已用完' : '可用', item.at, item.last || '']);
+        const csv = [header, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
+        return new Response('\uFEFF' + csv, { headers: { ...cors, 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="youdianzhun-codes.csv"', 'Cache-Control': 'no-store' } });
+      }
+      const codeMatch = route.match(/^\/api\/admin\/codes\/([A-Za-z0-9_-]{4,40})$/);
+      if (codeMatch && req.method === 'PATCH') {
+        const input = await body(req);
+        const config = await settings();
+        const codes = codeList(config);
+        const target = codes.find(item => item.id === codeMatch[1]);
+        if (!target) return fail(404, '登录码不存在');
+        if (typeof input.disabled === 'boolean') target.off = input.disabled;
+        if (Number.isInteger(input.maxUses) && input.maxUses >= 1 && input.maxUses <= 1000) target.max = input.maxUses;
+        await saveCodes(config, codes);
+        return ok({ code: target, message: '已更新' });
+      }
+      if (codeMatch && req.method === 'DELETE') {
+        const config = await settings();
+        const codes = codeList(config);
+        const rest = codes.filter(item => item.id !== codeMatch[1]);
+        if (rest.length === codes.length) return fail(404, '登录码不存在');
+        await saveCodes(config, rest);
+        return ok({ message: '登录码已删除' });
       }
       if (req.method === 'PUT' && route === '/api/admin/account') {
         const input = await body(req);

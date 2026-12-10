@@ -34,7 +34,7 @@
     <div class="top-actions"><a href="./" target="_blank" rel="noopener">打开测评 ↗</a><button class="btn small" id="logoutBtn">退出</button></div>
   </header>
   <nav class="nav" aria-label="后台功能">
-    <button class="active" data-tab="overview">数据概览</button><button data-tab="results">结果与评价</button><button data-tab="settings">页面设置</button><button data-tab="account">账号安全</button>
+    <button class="active" data-tab="overview">数据概览</button><button data-tab="codes">登录码</button><button data-tab="results">结果与评价</button><button data-tab="settings">页面设置</button><button data-tab="account">账号安全</button>
   </nav>
   <section id="tab-overview">
     <div class="stats">
@@ -61,6 +61,17 @@
       <div class="form-actions"><button class="btn primary" type="submit">保存设置</button><span class="notice" id="settingsNotice"></span></div>
     </form>
   </section>
+  <section class="hidden" id="tab-codes">
+    <div class="panel"><h2>生成登录码</h2><p class="muted">一个码给一个买家。默认一个码只能用一次，用户输入后即消耗；生成后可复制发给买家。</p>
+      <div class="form-grid"><label class="field">生成数量（1–200）<input id="codeCount" type="number" min="1" max="200" value="10"></label><label class="field">每个码可用次数<input id="codeUses" type="number" min="1" max="1000" value="1"></label><label class="field wide">备注（订单号、买家昵称，可留空）<input id="codeNote" maxlength="60" placeholder="例如 闲鱼订单 20261210-01"></label></div>
+      <div class="form-actions"><button class="btn primary" id="genCodesBtn" type="button">生成登录码</button><button class="btn" id="copyCodesBtn" type="button">复制全部可用码</button><button class="btn small" id="exportCodesBtn" type="button">导出 CSV</button><span class="notice" id="codesNotice"></span></div>
+      <div id="codesResult" class="hidden" style="margin-top:16px;padding:14px 16px;border-radius:12px;background:#fff6ee;border:1px solid #f0d9c8"><b id="codesResultTitle">本次生成</b><pre id="codesText" style="margin:10px 0 0;white-space:pre-wrap;font-size:14px;line-height:1.9;font-family:ui-monospace,Menlo,Consolas,monospace"></pre><div style="margin-top:10px"><button class="btn small" id="copyNewCodes" type="button">复制这批</button></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><h2>全部登录码</h2><p class="muted" id="codesStats">正在读取…</p>
+      <div class="table-wrap"><table><thead><tr><th>登录码</th><th>备注</th><th>已用 / 上限</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="codeRows"></tbody></table></div>
+      <div class="empty hidden" id="codeEmpty">还没有生成登录码。</div>
+    </div>
+  </section>
   <section class="hidden" id="tab-account">
     <form class="panel" id="accountForm"><h2>修改管理密码</h2><p class="muted">建议至少 12 位，混合大小写字母、数字和符号。</p>
       <label class="field">当前管理密码<input id="currentPassword" type="password" autocomplete="current-password" required></label><label class="field">新管理密码<input id="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
@@ -72,7 +83,7 @@
 <div class="toast hidden" id="toast"></div>
 <script>
 const API_BASE='https://uukhkvbcfjpspatabsbx.functions.supabase.co';
-const $=id=>document.getElementById(id);let token=sessionStorage.getItem('YDZ_ADMIN_TOKEN')||'';let results=[];
+const $=id=>document.getElementById(id);let token=sessionStorage.getItem('YDZ_ADMIN_TOKEN')||'';let results=[];let codeList=[];
 const quizNames={animal:'精神动物',work:'上班人格',social:'社交电量',money:'花钱人格',history:'历史人物',market:'恋爱市值'};
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
@@ -84,7 +95,7 @@ async function loadResults(){try{const quizId=$('quizFilter').value;const data=a
 async function loadSettings(){try{const {settings}=await api('/api/admin/settings');$('rewardTitle').value=settings.rewardTitle;$('rewardText').value=settings.rewardText}catch(e){toast(e.message)}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';$('loginBtn').disabled=true;try{const response=await fetch(API_BASE+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value,password:$('password').value})});const data=await response.json();if(!response.ok)throw new Error(data.message||'登录失败');token=data.token;sessionStorage.setItem('YDZ_ADMIN_TOKEN',token);$('password').value='';showAdmin()}catch(err){$('loginError').textContent=err.message}finally{$('loginBtn').disabled=false}});
 $('logoutBtn').addEventListener('click',logout);
-document.querySelector('.nav').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(!btn)return;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add('hidden'));$('tab-'+btn.dataset.tab).classList.remove('hidden');if(btn.dataset.tab==='overview')loadOverview();if(btn.dataset.tab==='results')loadResults()});
+document.querySelector('.nav').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(!btn)return;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add('hidden'));$('tab-'+btn.dataset.tab).classList.remove('hidden');if(btn.dataset.tab==='overview')loadOverview();if(btn.dataset.tab==='results')loadResults();if(btn.dataset.tab==='codes')loadCodes()});
 $('filterBtn').addEventListener('click',loadResults);
 $('quizFilter').addEventListener('change',loadResults);
 $('settingsForm').addEventListener('submit',async e=>{e.preventDefault();$('settingsNotice').textContent='';try{const body={rewardTitle:$('rewardTitle').value,rewardText:$('rewardText').value};if($('accessPassword').value)body.accessPassword=$('accessPassword').value;const data=await api('/api/admin/settings',{method:'PUT',body});$('accessPassword').value='';$('settingsNotice').textContent=data.message;toast('设置已保存')}catch(err){$('settingsNotice').textContent=err.message}});
@@ -107,6 +118,42 @@ $('copyGenBtn').addEventListener('click',async()=>{
   const text=$('genPassword').textContent;
   try{await navigator.clipboard.writeText(text);toast('已复制')}
   catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('已复制')}
+});
+async function copyToClipboard(text){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}}
+async function loadCodes(){
+  try{
+    const data=await api('/api/admin/codes');codeList=data.codes||[];
+    $('codesStats').textContent=`共 ${data.stats.total} 个 · 可用 ${data.stats.available} · 已用过 ${data.stats.used} · 已停用 ${data.stats.disabled}`;
+    $('codeRows').innerHTML=codeList.map(item=>{
+      const state=item.off?'<span class="tag">已停用</span>':item.uses>=item.max?'<span class="tag">已用完</span>':'<span class="tag">可用</span>';
+      return `<tr><td><b>${escapeHtml(item.code)}</b></td><td>${escapeHtml(item.note||'—')}</td><td>${item.uses} / ${item.max}</td><td>${state}</td><td>${escapeHtml(new Date(item.at).toLocaleString('zh-CN',{hour12:false}))}</td><td><div class="actions"><button class="btn small" data-codetoggle="${item.id}">${item.off?'启用':'停用'}</button><button class="btn small danger" data-codedel="${item.id}">删除</button></div></td></tr>`;
+    }).join('');
+    $('codeEmpty').classList.toggle('hidden',codeList.length>0);
+  }catch(e){toast(e.message)}
+}
+$('genCodesBtn').addEventListener('click',async()=>{
+  const btn=$('genCodesBtn');btn.disabled=true;$('codesNotice').textContent='';
+  try{
+    const data=await api('/api/admin/codes',{method:'POST',body:{count:Number($('codeCount').value)||1,maxUses:Number($('codeUses').value)||1,note:$('codeNote').value}});
+    const list=data.created||[];
+    $('codesResultTitle').textContent=`本次生成 ${list.length} 个`;
+    $('codesText').textContent=list.map(x=>x.note?x.code+'  '+x.note:x.code).join('\n');
+    $('codesResult').classList.remove('hidden');
+    $('codesNotice').textContent='已生成并保存';toast('已生成 '+list.length+' 个登录码');loadCodes();
+  }catch(e){$('codesNotice').textContent=e.message}
+  finally{btn.disabled=false}
+});
+$('copyNewCodes').addEventListener('click',async()=>{await copyToClipboard($('codesText').textContent);toast('已复制这批')});
+$('copyCodesBtn').addEventListener('click',async()=>{
+  try{const data=await api('/api/admin/codes');const list=(data.codes||[]).filter(x=>!x.off&&x.uses<x.max);if(!list.length){toast('没有可用的登录码');return}await copyToClipboard(list.map(x=>x.code).join('\n'));toast('已复制 '+list.length+' 个可用码')}catch(e){toast(e.message)}
+});
+$('exportCodesBtn').addEventListener('click',async()=>{
+  try{const response=await fetch(API_BASE+'/api/admin/codes/export.csv',{headers:{Authorization:'Bearer '+token}});if(!response.ok)throw new Error('导出失败');const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='有点准-登录码.csv';a.click();URL.revokeObjectURL(url)}catch(e){toast(e.message)}
+});
+$('codeRows').addEventListener('click',async e=>{
+  const tg=e.target.closest('[data-codetoggle]');const del=e.target.closest('[data-codedel]');
+  if(tg){const item=codeList.find(x=>x.id===tg.dataset.codetoggle);if(!item)return;try{await api('/api/admin/codes/'+item.id,{method:'PATCH',body:{disabled:!item.off}});toast(item.off?'已启用':'已停用');loadCodes()}catch(err){toast(err.message)}}
+  if(del){if(!confirm('删除后这个登录码立即失效，且无法恢复。确定删除？'))return;try{await api('/api/admin/codes/'+del.dataset.codedel,{method:'DELETE'});toast('已删除');loadCodes()}catch(err){toast(err.message)}}
 });
 $('resultRows').addEventListener('click',async e=>{const detail=e.target.closest('[data-detail]');const del=e.target.closest('[data-delete]');if(detail){const item=results.find(x=>x.id===detail.dataset.detail);if(!item)return;$('detailContent').innerHTML=`<dl class="detail"><dt>结果</dt><dd>${escapeHtml(item.resultLabel)}</dd><dt>测评</dt><dd>${escapeHtml(quizNames[item.quizId]||item.quizId)}</dd><dt>提交时间</dt><dd>${escapeHtml(new Date(item.createdAt).toLocaleString('zh-CN',{hour12:false}))}</dd><dt>评分</dt><dd>${item.rating?escapeHtml(item.rating)+' 星':'未评价'}</dd><dt>反馈</dt><dd>${escapeHtml(item.feedback||'无')}</dd></dl><div class="answers">答案：${escapeHtml(JSON.stringify(item.answers))}\n选项序号：${escapeHtml(JSON.stringify(item.choices))}\n结果 ID：${escapeHtml(item.id)}</div>`;$('detailBack').classList.remove('hidden')}if(del){if(!confirm('确定删除这条结果及对应评价吗？此操作不可恢复。'))return;try{await api('/api/admin/results/'+del.dataset.delete,{method:'DELETE'});toast('已删除');loadResults();loadOverview()}catch(err){toast(err.message)}}});
 $('detailClose').addEventListener('click',()=>$('detailBack').classList.add('hidden'));$('detailBack').addEventListener('click',e=>{if(e.target===$('detailBack'))$('detailBack').classList.add('hidden')});
